@@ -14,7 +14,7 @@ modes: [build, architect]
 
 BUILD adds missing relevant state, acceptance, and accessibility requirements; ARCHITECT adds the Five Planes and journey coverage. Output additions to the supplied spec, or `.jimmy/work/<feature>/ux-requirements.md` when a separate handoff is useful. Reuse accepted scope and supplied user context even without discovery files; ask only about missing material behavior.
 
-Complete when the affected journeys and failure states have testable requirements and relevant accessibility checks. Mark unsupported assumptions and genuinely unknown behavior; do not expand a scoped change to unrelated journeys.
+Complete when the affected journeys and failure states have testable requirements and relevant accessibility checks. Mark unsupported assumptions and genuinely unknown behavior; do not expand a scoped change to unrelated journeys. Implementation of the spec follows `routing`'s Frontend UI rule.
 
 Enriches a feature specification with UX requirements that implementation must
 satisfy. Works from an existing feature spec, PRD, or equivalent supplied requirements.
