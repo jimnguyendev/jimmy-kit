@@ -1,6 +1,6 @@
 {
   "name": "jimmy-kit",
-  "description": "Jimmy Kit — 98 skills for AI agents, installable whole or by group.",
+  "description": "Jimmy Kit — 111 skills for AI agents, installable whole or by group.",
   "owner": {
     "name": "jimnguyendev",
     "url": "https://github.com/jimnguyendev/jimmy-kit"
@@ -9,7 +9,7 @@
     {
       "name": "jimmy-kit",
       "source": "./",
-      "description": "All 98 skills (every group).",
+      "description": "All 111 skills (every group).",
       "version": "0.9.0"
     },
     {
@@ -84,6 +84,15 @@
         "./"
       ],
       "description": "YouTube and Facebook transcripts. (2 skills)"
+    },
+    {
+      "name": "ui",
+      "source": "./skills/ui",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Web UI craft (vendored from emilkowalski/skills): design engineering, animation build/review/performance, worst-case data, layout shift, interruptibility, and turning design corrections into rules. (13 skills)"
     }
   ]
 }
