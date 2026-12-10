@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -25,6 +26,7 @@ def main() -> int:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd()
     skill_files = sorted((root / "skills").glob("*/*/SKILL.md"))
     actual_count = len(skill_files)
+    group_count = len(json.loads((root / "groups.json").read_text())["groups"])
 
     readme = (root / "README.md").read_text()
     agents = (root / "AGENTS.md").read_text()
@@ -72,7 +74,7 @@ def main() -> int:
         ),
         Check(
             "inventory AGENTS",
-            f"({actual_count} skills, 8 groups)" in agents,
+            f"({actual_count} skills, {group_count} groups)" in agents,
             f"AGENTS should state the current {actual_count}-skill inventory",
         ),
         Check(
