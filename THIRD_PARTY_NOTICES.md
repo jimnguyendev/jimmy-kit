@@ -26,6 +26,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-Vendored UI skills in `skills/ui/` (from https://github.com/emilkowalski/skills, MIT, Copyright (c) 2026 Emil Kowalski) carry the upstream LICENSE in each folder; provenance is in `skills/ui/SOURCE.md`.
-
 Vendored database skills carry their own LICENSE (and NOTICE where upstream ships one) inside each folder; sources and commits are listed in `groups.json`.

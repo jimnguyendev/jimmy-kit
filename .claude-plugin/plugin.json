@@ -1,6 +1,6 @@
 {
   "name": "jimmy-kit",
-  "description": "111 skills for AI agents — routing dispatcher, quality gates, product, UX, analytics, engineering, Go, database (MySQL, PostgreSQL, MongoDB, ClickHouse) and web UI craft.",
+  "description": "98 skills for AI agents — routing dispatcher, quality gates, product, UX, analytics, engineering, Go and database (MySQL, PostgreSQL, MongoDB, ClickHouse).",
   "version": "0.9.0",
   "author": {
     "name": "jimnguyendev",
@@ -35,7 +35,6 @@
     "./skills/process/",
     "./skills/product/",
     "./skills/productivity/",
-    "./skills/ui/",
     "./skills/utilities/",
     "./skills/ux/"
   ]

@@ -71,6 +71,8 @@ authorization for that action; existing explicit authorization remains valid.
 - For persistence, config, or client-contract seams, use `reality-gate` when
   available: evidence must come from a real schema/runtime/request or contract
   comparison. Exit 0 without executed checks is insufficient.
+- A web screen or component change carries the evidence `routing`'s Frontend UI rule
+  asks for (`emil:break-ui`, `emil:fix-layout-shift` findings); without it the UI claim is exit 2.
 - Independent review is appropriate for consequential or hard-to-verify work.
   Distinguish an independent review from the author's own self-check.
 

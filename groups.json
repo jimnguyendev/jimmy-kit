@@ -48,12 +48,6 @@
       "dirs": [
         "skills/utilities"
       ]
-    },
-    "ui": {
-      "description": "Web UI craft (vendored from emilkowalski/skills): design engineering, animation build/review/performance, worst-case data, layout shift, interruptibility, and turning design corrections into rules.",
-      "dirs": [
-        "skills/ui"
-      ]
     }
   },
   "vendored": {
@@ -104,71 +98,6 @@
       "upstream": "https://github.com/mongodb/agent-skills",
       "commit": "18b014e",
       "license": "Apache-2.0"
-    },
-    "skills/ui/emil-design-eng": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/break-ui": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/fix-layout-shift": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/interrupt-ui": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/learn-taste": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/review-animations": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/improve-animations": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/find-animation-opportunities": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/animation-vocabulary": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/animate": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/animation-performance": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/remove-animations": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
-    },
-    "skills/ui/choreograph": {
-      "upstream": "https://github.com/emilkowalski/skills",
-      "commit": "5feb474",
-      "license": "MIT"
     }
   }
 }

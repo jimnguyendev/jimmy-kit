@@ -83,6 +83,7 @@ Why: in the origin run (one machine, many parallel executors) about ten executor
 - `diagnose` Phase 1 reuses a matching Drive recipe as its feedback loop, keeping a narrower failing test where one is cheaper.
 - `quality-gates` reads the evidence directory; a run without it is exit 2.
 - `orchestrate` uses section 5 for its Verify step and for looking at every frontend land.
+- A UI walk comes after `routing`'s Frontend UI checks (`emil:break-ui`, `emil:fix-layout-shift`); the walk's evidence lists what they found.
 
 ## Applied context (edtech)
 

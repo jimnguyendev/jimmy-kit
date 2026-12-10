@@ -40,11 +40,23 @@ not need a classifier subagent. Topic words alone do not determine the workflow.
 | A bug needs diagnosis | `diagnose` |
 | A document or code needs review | `independent-review` |
 | An existing UI needs usability review | `ux-review`; conversion questions use `ux-cro-audit` |
+| A web screen or component is built or changed, or the user corrects one | Frontend UI rule below |
 | A retention bottleneck is unknown | `growth-markov-duolingo`; other analytics only if needed |
 
 Load only available skills. If a specialist is absent, state that limitation and
 apply the relevant criteria from the current skill or target project. Do not
 invoke nonexistent commands or require installing the entire kit.
+
+## Frontend UI rule
+
+Applies to every tier when a task adds or changes a web screen or component. The skills are Emil Kowalski's, not bundled: https://github.com/emilkowalski/skills. Claude Code: `/plugin marketplace add emilkowalski/skills`, then `/plugin install emil@emilkowalski`; other agents: `npx skills@latest add emilkowalski/skills` (names without the `emil:` prefix).
+
+- Before building: read the project's `DESIGN.md` if it has one, then `emil:emil-design-eng`.
+- Before the walk: `emil:break-ui` and `emil:fix-layout-shift` on realistic worst-case data from the target environment.
+- Done evidence names what each found and what was fixed. A skipped check makes the UI claim unverifiable (`quality-gates` exit 2).
+- The user corrects a screen: `emil:learn-taste` writes the rule into the project's `DESIGN.md` in the same session.
+- Skills not installed: say so, apply the same checks by hand, and give the install line.
+- A miss that code can detect (a token, a banned pattern) becomes a project lint or a path-limited gate (`retrospective` §4), not another sentence.
 
 ## When to ask
 
@@ -62,6 +74,7 @@ question with a recommendation. A routing menu is optional, not a default gate.
 - "Improve onboarding conversion" → inspect the available funnel and experience;
   ask only if missing evidence prevents a meaningful next step.
 - "Change the button color to blue" → Tier 1; make and inspect the change.
+- "Add a filter bar to the orders list" → Frontend UI rule: `DESIGN.md` and `emil:emil-design-eng`, build, then `emil:break-ui` and `emil:fix-layout-shift` before the walk.
 
 ## The failure this prevents
 

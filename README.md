@@ -1,6 +1,6 @@
 # Jimmy Kit — Product & Engineering Skills
 
-A curated, self-contained skill kit for AI agents (Claude Code / Codex / Gemini): product discovery, spec discipline, quality gates, analytics, UX, engineering workflows, Go, databases (MySQL, PostgreSQL, MongoDB, ClickHouse), and web UI craft. 111 skills across 9 installable groups, organized around one operating loop:
+A curated, self-contained skill kit for AI agents (Claude Code / Codex / Gemini): product discovery, spec discipline, quality gates, analytics, UX, engineering workflows, Go, and databases (MySQL, PostgreSQL, MongoDB, ClickHouse). 98 skills across 8 installable groups, organized around one operating loop:
 
 **UNDERSTAND → ENVISION → DELIVER → REFLECT**, as a maximal map rather than a mandatory pipeline. Ceremony scales with risk: Tier 1 may use no skill, Tier 2 normally uses one or two, and Tier 3 uses the full 7-question intake plus `product-council`. By default, Tier 1 and already-approved Tier 2 bypass council. Explicit red-team/pitch requests and consequential product/platform decisions are exceptions: they invoke council directly but do not expand the rest of the workflow unless the work is Tier 3. See `docs/OPERATING-WORKFLOW.md`.
 
@@ -36,7 +36,6 @@ Install everything, or only the groups you need. Groups are defined once in `gro
 | `ux` | 8 | UX brief → review, CRO audit |
 | `analytics` | 4 | tracking architecture, retention, engagement, RFM |
 | `utilities` | 2 | YouTube and Facebook transcripts |
-| `ui` | 13 | web UI craft from emilkowalski/skills (vendored): design engineering, animation build/review/performance, worst-case data, layout shift, interruptibility, learn-taste |
 
 ```bash
 # Claude Code plugin: add the marketplace once, then install groups (or jimmy-kit@jimmy-kit for all)
@@ -62,7 +61,7 @@ hook (`scripts/orchestrate-context.sh`) that you install once into `~/.claude/ho
 
 Full guide (Claude Code / Codex / Cursor, global vs per-repo, where outputs go, how to start a session, how to make agents prove changes on the running app with `verify-app`): **`docs/USAGE.md`**.
 
-Run `scripts/link-skills.sh` to symlink all 111 skills into `~/.claude/skills` (or pass a target dir and `--group`), or copy individual folders into your project's `.claude/skills/` / `.agents/skills/`. `scripts/list-skills.sh` lists everything. Skills write their outputs to `.jimmy/` in the repo they are installed in (`work/<feature>/`, `docs/`, `decisions.md`, `adr/NNNN-slug.md`, `constitution.md`) — add it to `.gitignore` if you don't want it tracked. Shared vocabulary: `CONTEXT.md`. Each skill is self-contained; cross-references degrade gracefully (see Source convention inside each skill).
+Run `scripts/link-skills.sh` to symlink all 98 skills into `~/.claude/skills` (or pass a target dir and `--group`), or copy individual folders into your project's `.claude/skills/` / `.agents/skills/`. `scripts/list-skills.sh` lists everything. Skills write their outputs to `.jimmy/` in the repo they are installed in (`work/<feature>/`, `docs/`, `decisions.md`, `adr/NNNN-slug.md`, `constitution.md`) — add it to `.gitignore` if you don't want it tracked. Shared vocabulary: `CONTEXT.md`. Each skill is self-contained; cross-references degrade gracefully (see Source convention inside each skill).
 
 ## Categories
 | Folder | What's inside |
@@ -76,7 +75,6 @@ Run `scripts/link-skills.sh` to symlink all 111 skills into `~/.claude/skills` (
 | `skills/database/` | backend-go-database · mysql · postgres · clickhouse-best-practices · clickhouse-architecture-advisor · infra-clickhouse · mongodb-connection · mongodb-schema-design · mongodb-query-optimizer · mongodb-natural-language-querying |
 | `skills/productivity/` | zoom-out · handoff · ketchup · write-a-skill · grilling · grill-with-docs · grill-me · orchestrate · session-audit · log-papercut |
 | `skills/utilities/` | youtube-transcript, facebook-transcript |
-| `skills/ui/` | emil-design-eng · animate · review-animations · improve-animations · find-animation-opportunities · remove-animations · choreograph · animation-performance · animation-vocabulary · interrupt-ui · break-ui · fix-layout-shift · learn-taste (+ `ui-cheatsheet.md`, `performance-cheatsheet.md`; provenance in `skills/ui/SOURCE.md`) |
 
 ## Credits & provenance (keep when redistributing)
 - **Sage** — github.com/xoai/sage: the process backbone (gates, tiers, constitution, review, analyst, architect — bodies kept close to upstream; Sage-runtime commands and `.sage/` paths replaced with kit-runnable equivalents — see docs/DECISIONS.md K5). Renamed here: sage-gates→quality-gates, sage-tiers→change-tiers, sage-decisions→decision-log, sage-review→independent-review, sage-reflect→retrospective, sage-analyst→analyst, sage-architect→architect, sage-constitution→constitution, sage-routing→routing.
@@ -86,7 +84,6 @@ Run `scripts/link-skills.sh` to symlink all 111 skills into `~/.claude/skills` (
 - **pstack** — [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT): ideas adapted, in the kit's own words, into `verify-app` (verification skill + feature map + maintenance pass), `write-a-skill`'s blind evaluation reference, `retrospective`'s mechanism ladder, the iteration loop in `engineering-perf-optimization-process`, and `ketchup` (the catch-up and its action-item summary, from pstack's `ketchup` and `bro`, extended into the decision brief that `orchestrate` and `handoff` use).
 - **Go pack** (`skills/golang/`, `backend-core`, `kafka-patterns`, `backend-go-database`) — the author's own Go backend skills, originally derived from [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) (MIT) and since rewritten.
 - **Vendored database skills** (kept verbatim, each folder carries its upstream LICENSE and, where upstream ships one, NOTICE; source commit in `groups.json`): `mysql`, `postgres` from [planetscale/database-skills](https://github.com/planetscale/database-skills) (MIT); `clickhouse-best-practices`, `clickhouse-architecture-advisor`, `infra-clickhouse` from [ClickHouse/agent-skills](https://github.com/ClickHouse/agent-skills) (Apache-2.0); `mongodb-*` from [mongodb/agent-skills](https://github.com/mongodb/agent-skills) (Apache-2.0).
-- **Vendored UI skills** (`skills/ui/`, kept verbatim, each folder carries the upstream LICENSE; commit in `groups.json` and `skills/ui/SOURCE.md`): from [emilkowalski/skills](https://github.com/emilkowalski/skills) by Emil Kowalski (MIT).
 - OKR handbook + stakeholder/UX field lessons: internal materials and public UX Foundation talks, anonymized; examples use a generic edtech context.
 
 ## Conventions

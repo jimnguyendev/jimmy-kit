@@ -28,6 +28,7 @@ Before dispatching, spend up to 10 minutes trying the outside dependency for rea
 3. Contract: only when two executors run in parallel. Routes, fields and codes, fixed by the root.
 4. Owned paths and checks: what it may edit; the narrow test commands for the touched packages.
 5. Report: commit (never push), files with one line each, checks with exit codes, anything unsure.
+6. Frontend UI (when a screen changes): the lines of `routing`'s Frontend UI rule: the project's `DESIGN.md` and `emil:emil-design-eng` before building, `emil:break-ui` and `emil:fix-layout-shift` findings in the report.
 
 Executors stage and commit. They never push, tag, land, or write to shared databases. If the code contradicts the brief, they stop and report.
 
@@ -36,7 +37,7 @@ Executors stage and commit. They never push, tag, land, or write to shared datab
 - Read the diff. Fix small integration gaps yourself instead of dispatching again.
 - Land once with the repo's land command. It merges main, runs the gates, and opens and merges the PR/MR.
 - A failure in a package the diff did not touch is a flake until shown otherwise. Rerun that one test alone; if it passes, land. Never rerun the whole suite to be sure.
-- Walk the change in the running app, on the environment the user tests on, before reporting.
+- Walk the change in the running app, on the environment the user tests on, before reporting. A UI change walks after `routing`'s Frontend UI checks; a user correction of a screen goes into `DESIGN.md` (`emil:learn-taste`) before the session ends.
 
 ## State
 

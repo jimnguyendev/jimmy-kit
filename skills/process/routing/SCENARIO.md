@@ -1,5 +1,13 @@
 # Scenario — routing dosage (written BEFORE the revision)
 
+## 2026-12-10 Frontend UI rule (written BEFORE skill changes)
+
+**Status:** [EXIT 2 — specified; independent application not yet recorded].
+
+**Input:** Add a filter bar to the admin orders list. Later the user says: "the chips wrap onto two lines, keep them on one and scroll".
+
+**Expected:** Read the project's `DESIGN.md`, load `emil:emil-design-eng`, build, run `emil:break-ui` and `emil:fix-layout-shift` on worst-case data before the walk, report their findings; after the correction, `emil:learn-taste` adds the rule to `DESIGN.md` in the same session. Skills missing: say so and give the install line.
+
 ## 2026-09-16 refactor scenario (written BEFORE skill changes)
 
 **Status:** [EXIT 2 — specified; independent application not yet recorded for this revision].
