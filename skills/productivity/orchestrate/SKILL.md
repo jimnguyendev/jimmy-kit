@@ -36,6 +36,7 @@ Executors stage and commit. They never push, tag, land, or write to shared datab
 
 - Read the diff. Fix small integration gaps yourself instead of dispatching again.
 - Land once with the repo's land command. It merges main, runs the gates, and opens and merges the PR/MR.
+- Gates test what the diff can break, not the whole repo: unit tests of the changed packages and the packages importing them (`make test-affected` in a go-starter-kit service), container tests of the touched packages only, at most two packages at a time. A full suite on every land overheats a laptop; it runs before a release or when the user asks.
 - A failure in a package the diff did not touch is a flake until shown otherwise. Rerun that one test alone; if it passes, land. Never rerun the whole suite to be sure.
 - Walk the change in the running app, on the environment the user tests on, before reporting. A UI change walks after `routing`'s Frontend UI checks; a user correction of a screen goes into `DESIGN.md` (`emil:learn-taste`) before the session ends.
 
