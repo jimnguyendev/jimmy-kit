@@ -470,20 +470,15 @@ class ContextHookTests(unittest.TestCase):
             self.assertIn("AUTO-STATE.md", resume.stdout)
             self.assertIn("/ketchup", resume.stdout)
 
-    def test_resume_tells_to_hand_off_after_second_compaction(self) -> None:
+    def test_resume_never_sends_the_owner_to_a_new_session(self) -> None:
         with Repos() as r:
             self.setup_state(r)
             hook = {"cwd": str(r.repo), "session_id": "s-1"}
-            r.run("bash", str(HOOK), "snapshot", stdin=json.dumps(hook))
-            first = r.run("bash", str(HOOK), "resume", stdin=json.dumps(hook))
-            self.assertIn("compacted 1 time(s)", first.stdout)
-            self.assertNotIn("INSTRUCTION", first.stdout)
-            r.run("bash", str(HOOK), "snapshot", stdin=json.dumps(hook))
-            second = r.run("bash", str(HOOK), "resume", stdin=json.dumps(hook))
-            self.assertIn("compacted 2 time(s)", second.stdout)
-            self.assertIn("tell the owner to continue in a new session", second.stdout)
-            other = r.run("bash", str(HOOK), "resume", stdin=json.dumps({**hook, "session_id": "s-2"}))
-            self.assertNotIn("INSTRUCTION", other.stdout)
+            for _ in range(4):
+                r.run("bash", str(HOOK), "snapshot", stdin=json.dumps(hook))
+                out = r.run("bash", str(HOOK), "resume", stdin=json.dumps(hook)).stdout
+                self.assertNotIn("new session", out)
+                self.assertNotIn("compacted", out.replace("Context was just compacted", ""))
             self.assertEqual(r.run("git", "-C", str(r.repo), "status", "--porcelain").stdout.strip(), "")
 
     def test_resume_prints_whole_owner_section_past_the_head_limit(self) -> None:
