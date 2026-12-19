@@ -1,6 +1,6 @@
 {
   "name": "jimmy-kit",
-  "description": "Jimmy Kit — 98 skills for AI agents, installable whole or by group.",
+  "description": "Jimmy Kit — 99 skills for AI agents, installable whole or by group.",
   "owner": {
     "name": "jimnguyendev",
     "url": "https://github.com/jimnguyendev/jimmy-kit"
@@ -9,7 +9,7 @@
     {
       "name": "jimmy-kit",
       "source": "./",
-      "description": "All 98 skills (every group).",
+      "description": "All 99 skills (every group).",
       "version": "0.10.2"
     },
     {
@@ -56,7 +56,7 @@
       "skills": [
         "./"
       ],
-      "description": "Product discovery and strategy: JTBD, opportunity map, PRD, problem solving, OKRs, product council, growth loops, subscription paywall, GTM, vision, strategy. (11 skills)"
+      "description": "Product discovery and strategy: product taste, JTBD, opportunity map, PRD, problem solving, OKRs, product council, growth loops, subscription paywall, GTM, vision, strategy. (12 skills)"
     },
     {
       "name": "ux",

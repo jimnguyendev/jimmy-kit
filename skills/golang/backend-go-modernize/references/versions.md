@@ -625,7 +625,11 @@ type Set[T comparable] map[T]struct{}
 func (s Set[T]) Map[U comparable](f func(T) U) Set[U] { ... }
 ```
 
-Before 1.27 this had to be a package-level function. Limits: interface methods still cannot declare type parameters, and a generic method cannot implement an interface method. `math/rand/v2` uses it: `(*Rand).N[Int intType](Int) Int`.
+Before 1.27 this had to be a package-level function. Interface methods still cannot declare type parameters, and a generic method cannot implement an interface method. The following example comes from `math/rand/v2`.
+
+```go
+(*Rand).N[Int intType](Int) Int
+```
 
 ### `encoding/json/v2` and `jsontext` are GA _(Go 1.27+)_
 
