@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Symlink kit skills into ~/.claude/skills (or a target dir) so the local CLI picks them up.
-# usage: link-skills.sh [TARGET_DIR] [--group core,golang,...]   (no --group = every group)
+# usage: link-skills.sh [TARGET_DIR] [--group core,engineer,...]   (no --group = every group)
 # Groups are defined in groups.json; `python3 scripts/kit.py groups` lists them.
 # Originally adapted from mattpocockSkills (github.com/yykui/mattpocockSkills), MIT-style credit in README.
 REPO="$(cd "$(dirname "$0")/.." && pwd)"

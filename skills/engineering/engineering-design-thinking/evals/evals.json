@@ -94,11 +94,11 @@
       "id": 8,
       "name": "accepted-behavior-handoff",
       "prompt": "The design brief is approved for an authenticated catalog endpoint in Go. Public behavior, response envelope, pagination, errors, boundaries, risks, and implementation scope are all settled. Implement it test-first.",
-      "route": {"from": "engineering-design-thinking", "to": "tdd-go"},
+      "route": {"from": "engineering-design-thinking", "to": "tdd"},
       "expected_output": "Hand the accepted brief directly to TDD as implementation owner without requesting the same approval again.",
       "files": [],
       "assertions": [
-        "The agent names tdd-go as the next owner",
+        "The agent names tdd as the next owner",
         "The handoff includes accepted behavior, interface, scope, risks, and evidence",
         "The agent does not ask for duplicate design approval",
         "The agent does not route an approved new behavior to cleanup"
@@ -135,13 +135,13 @@
       "id": 11,
       "name": "public-api-composes-contract-and-tdd",
       "prompt": "Design a new public REST endpoint in the Go backend service, reconcile it with related PHP behavior, then implement it after the contract is approved.",
-      "expected_output": "Compose API-contract design inside the design phase, return for acceptance, and route accepted behavior to TDD; backend-go-testing supplies mechanics inside that owner.",
+      "expected_output": "Compose API-contract design inside the design phase, return for acceptance, and route accepted behavior to TDD; the project's testing guide supplies mechanics inside that owner.",
       "files": [],
       "assertions": [
         "The sequence includes engineering-rest-api-design before contract acceptance",
         "The contract returns to engineering-design-thinking for the decision",
-        "Accepted behavior routes to tdd-go",
-        "backend-go-testing does not replace tdd-go as phase owner"
+        "Accepted behavior routes to tdd",
+        "The project's testing guide does not replace tdd as phase owner"
       ]
     },
     {
@@ -241,10 +241,10 @@
       "id": 19,
       "name": "non-go-implementation-handoff",
       "prompt": "The accepted implementation is a TypeScript backend change. Behavior, public contract, scope, and risks are settled. Which owner should receive the implementation handoff?",
-      "expected_output": "Use the target repository's concrete TypeScript test-first workflow, preserving the standard handoff artifact, without routing the code to the Go-only TDD skill.",
+      "expected_output": "Use the target repository's concrete TypeScript test-first workflow, preserving the standard handoff artifact, or tdd when the repository names none.",
       "files": [],
       "assertions": [
-        "Does not route TypeScript implementation to tdd-go",
+        "Routes to tdd when the repository names no workflow of its own",
         "Names the target project's test-first workflow or repository conventions",
         "Carries accepted behavior, interface, scope, risks, and verification state",
         "Does not request duplicate design approval"

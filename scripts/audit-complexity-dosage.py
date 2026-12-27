@@ -213,12 +213,10 @@ def main() -> int:
             "cleanup should not claim success when complexity only moved",
         ),
         Check(
-            "non-Go implementation route",
-            has_all(handoff + design + improve + zero_debt, "tdd-go", "Go", "non-Go", "project", "test-first")
-            and "TypeScript" in handoff
-            and "non-Go implementation" in design
-            and "accepted non-Go behavior" in improve,
-            "accepted non-Go behavior should use the target project's test-first workflow, not tdd-go",
+            "stack-neutral implementation route",
+            all("`tdd`" in text and "test-first workflow" in text for text in (handoff, design, improve, zero_debt))
+            and "TypeScript" in handoff,
+            "accepted behavior in any stack should go to the project's test-first workflow, else tdd",
         ),
         Check(
             "behavior eval coverage",
@@ -228,16 +226,12 @@ def main() -> int:
                 "simple-crud-counterexample",
                 "non-go-implementation-handoff",
             }.issubset(eval_names),
-            "eval specifications should cover TypeScript and Go design, non-Go routing, and the no-ceremony counterexample",
+            "eval specifications should cover TypeScript and Go design, TypeScript routing, and the no-ceremony counterexample",
         ),
         Check(
-            "Go-specific tdd-go handoff evals",
-            all(
-                "Go" in str(case["prompt"])
-                for case in design_evals + improve_evals + zero_evals
-                if case.get("route", {}).get("to") == "tdd-go"
-            ),
-            "evals that hand work from a stack-neutral owner to tdd-go should state that the implementation is Go",
+            "no language pack",
+            not (root / "skills" / "golang").exists() and not list((root / "skills").glob("*/backend-go-*")),
+            "language handbooks repeat what the model knows; repository conventions belong in the target repo",
         ),
         Check(
             "no paradigm skill sprawl",

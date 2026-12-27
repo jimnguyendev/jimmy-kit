@@ -31,10 +31,10 @@
       "id": 3,
       "name": "behavior-change-handoff",
       "prompt": "The cleanup is approved, but one Go slice will intentionally change an observable response and fix a client-facing bug. The desired behavior is settled.",
-      "route": {"from": "zero-tech-debt", "to": "tdd-go"},
+      "route": {"from": "zero-tech-debt", "to": "tdd"},
       "expected_output": "Pause cleanup and hand the accepted behavior delta to a RED-GREEN implementation slice, returning only for remaining structural work.",
       "assertions": [
-        "Names tdd-go as the next owner",
+        "Names tdd as the next owner",
         "Carries the accepted behavior delta and current invariants",
         "Pauses structural cleanup",
         "Defines return only after behavior is green"

@@ -93,8 +93,7 @@ Read [skill-routing.md](references/skill-routing.md). Select one current phase o
 |---|---|
 | Problem, option, contract, boundary, or authority unsettled | `engineering-design-thinking` |
 | Architecture evidence or candidate ranking needed | `improve-codebase-architecture` |
-| Accepted observable behavior needs Go implementation | `tdd-go` |
-| Accepted observable behavior needs non-Go implementation | Target project's test-first workflow |
+| Accepted observable behavior needs implementation | Target project's test-first workflow if it names one, else `tdd` |
 | Accepted behavior-preserving cleanup needs execution | `zero-tech-debt` |
 
 Specialists such as `engineering-rest-api-design`, `architect`, or a project testing guide can operate inside a phase. They do not replace its owner. Emit the canonical handoff artifact instead of restarting discovery or asking for approval already carried by the handoff.

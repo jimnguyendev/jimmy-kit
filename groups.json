@@ -8,19 +8,13 @@
       ]
     },
     "engineer": {
-      "description": "Stack-agnostic engineering: verify-app, design thinking, domain modeling, codebase design, diagnose, triage, prototype, REST API design, performance process, reality-gate, backend-core, kafka-patterns, no-comments.",
+      "description": "Stack-agnostic engineering: tdd, verify-app, design thinking, domain modeling, codebase design, diagnose, triage, prototype, REST API design, performance process, reality-gate, backend-core, kafka-patterns, no-comments.",
       "dirs": [
         "skills/engineering"
       ]
     },
-    "golang": {
-      "description": "Go implementation: tdd-go, capture-knowledge-go and the backend-go-* pack (testing, concurrency, errors, context, observability, performance, security, linting, project layout).",
-      "dirs": [
-        "skills/golang"
-      ]
-    },
     "database": {
-      "description": "MySQL, PostgreSQL, MongoDB and ClickHouse: schema design, indexing, query tuning, connections, local ClickHouse, plus Go database access.",
+      "description": "MySQL, PostgreSQL, MongoDB and ClickHouse: schema design, indexing, query tuning, connections, local ClickHouse.",
       "dirs": [
         "skills/database"
       ]

@@ -138,7 +138,7 @@ Use [templates/acceptance-criteria.md](templates/acceptance-criteria.md). Review
 - An exact comparison between an app-minted timestamp and the database's `now()`; a `sleep`
   used to make a row due; a literal calendar date that a test needs to stay in the future.
 
-## 7. Test-double rules the gate enforces (shared with `tdd-go`)
+## 7. Test-double rules the gate enforces (shared with `tdd`)
 
 1. A test is triggered by a new observable behavior, never by a new method or type.
 2. Fake only unmanaged dependencies (other services, message buses, storage, clock). Databases

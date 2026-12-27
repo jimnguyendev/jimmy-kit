@@ -1,6 +1,12 @@
 # Decision log — Jimmy Kit
 > Newest first. Each entry: decision · why · rejected alternatives with losing reasons.
 
+## 2026-12-27 · K36 — the Go pack is removed; `tdd-go` becomes `tdd` for any stack (70 skills)
+**Decision:** Remove the `golang` group (27 `backend-go-*` skills and `capture-knowledge-go`) and `backend-go-database`. `tdd-go` moves to `skills/engineering/tdd`, applies to every stack, and yields to a test-first workflow the target project names. Traps worth keeping (clock, sampled statistics, container skips, `synctest`) are in `tdd/references/stacks.md`.
+**Why:** in the owner's local Claude Code and Codex transcripts, `tdd-go` was opened in 5 sessions, `backend-go-testing` in 2 and the other 28 in none. The pack was also wrong in places: it taught `synctest.Run`, which current Go no longer has; it recommended sqlc, dependency-injection libraries and asking for an architecture, against the team's fixed choices; and `backend-go-testing` advised mocking interfaces where `tdd-go` forbids it. The team's Go starter kit already states its conventions in its own AGENTS.md. TypeScript work had no test-first owner.
+**Rejected:** refreshing the pack (30 handbooks to maintain for what the model and official docs already cover); one merged Go skill (its unique content is the starter kit's own rules, which belong in that repository); keeping `tdd-go` as an alias (two names for one workflow).
+**Consequence:** a consumer that syncs the `golang` group or requires `tdd-go` / `backend-go-testing` by name must change its list before its next sync; copies already made keep working. The last revision with the pack is `9c5d569`.
+
 ## 2026-12-27 · K35 — `verify-app` measures layout with a script; the `orchestrate` half of PR #8 is dropped (99 skills)
 **Decision:** `verify-app` ships `scripts/layout_sweep.mjs`: it reads the DOM of a running web app through CDP and exits 1 on sideways scrollers, overlapping controls, controls past their panel, raw i18n keys or template text, a route that does not load, and a click that opens nothing. `backend-go-testing` gains two causes of tests that fail on unrelated branches (wall clock, sampled statistics).
 **Why:** layout defects had passed about 1,300 component tests and were found by the owner by eye. The sweep complements `routing`'s scan check: it measures layout, not whether the right thing stands out.

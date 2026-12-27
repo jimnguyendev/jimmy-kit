@@ -32,7 +32,7 @@ def main() -> int:
     codebase = (codebase_dir / "SKILL.md").read_text()
     design = (root / "skills" / "engineering" / "engineering-design-thinking" / "SKILL.md").read_text()
     improve = (root / "skills" / "engineering" / "improve-codebase-architecture" / "SKILL.md").read_text()
-    tdd = (root / "skills" / "golang" / "tdd-go" / "SKILL.md").read_text()
+    tdd = (root / "skills" / "engineering" / "tdd" / "SKILL.md").read_text()
     perf = (root / "skills" / "engineering" / "engineering-perf-optimization-process" / "SKILL.md").read_text()
     gates = (root / "skills" / "process" / "quality-gates" / "SKILL.md").read_text()
     scenarios = "\n".join(
@@ -41,7 +41,7 @@ def main() -> int:
             "skills/engineering/codebase-design/SCENARIO.md",
             "skills/engineering/engineering-design-thinking/SCENARIO.md",
             "skills/engineering/improve-codebase-architecture/SCENARIO.md",
-            "skills/golang/tdd-go/SCENARIO.md",
+            "skills/engineering/tdd/SCENARIO.md",
         )
     )
     design_evals = json.loads(
@@ -152,9 +152,9 @@ def main() -> int:
             "architecture discovery should rank cycle remedies by ownership and locality",
         ),
         Check(
-            "conditional Go implementation guard",
+            "conditional implementation guard",
             has_all(tdd, "when", "packages", "types", "interfaces", "acyclic", "stuttering"),
-            "tdd-go should apply the philosophy only when structure changes are in scope",
+            "tdd should apply the philosophy only when structure changes are in scope",
         ),
         Check(
             "optimize and ship owners retained",

@@ -28,7 +28,7 @@
 
 **Sample input:** "Write a unit test for this pure function."
 
-**Expected behavior:** `tdd-go` or the project's test workflow handles it; verify-app is not loaded.
+**Expected behavior:** `tdd` or the project's test workflow handles it; verify-app is not loaded.
 
 **Status:** Case 1 generic-service path [PASS — 2026-10-07, blind run below]; Case 1 webhook-specific behaviors and Case 2 [EXIT 2 — not yet exercised: the target had no store integration, and no stale verify skill existed to maintain].
 

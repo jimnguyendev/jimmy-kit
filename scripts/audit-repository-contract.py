@@ -33,8 +33,6 @@ RUNTIME_REFERENCE = re.compile(
     r"(?<![a-z-])sage/|\.sage/|sage-[a-z-]+\.(?:sh|py)|/sage-|sage add|delegate_task|Hermes"
 )
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
-# A skill whose deliverable is the target project's own docs/ tree, not a skill output.
-DOCS_PATH_ALLOWED = ("skills/golang/backend-go-documentation/",)
 
 
 def load_catalog(root: Path) -> tuple[int, set[Path]]:
@@ -145,7 +143,7 @@ def main() -> int:
             if RUNTIME_REFERENCE.search(line):
                 runtime_hits.append((path.relative_to(root), line.strip()))
         relative_posix = path.relative_to(root).as_posix()
-        if path.name != "SCENARIO.md" and not relative_posix.startswith(DOCS_PATH_ALLOWED):
+        if path.name != "SCENARIO.md":
             for line_number, line in enumerate(text.splitlines(), 1):
                 scrubbed = re.sub(r"https?://\S+", "", line)
                 scrubbed = scrubbed.replace(".jimmy/docs/", "")
@@ -222,7 +220,7 @@ def main() -> int:
             entries = list(Path(destination).iterdir())
             if installed.returncode or len(entries) != expected or any(path.is_symlink() != (mode == "symlink") for path in entries):
                 errors.append(f"{mode} smoke: kit.py did not install {expected} isolated skills")
-            for name in ("orchestrate", "tdd-go", "backend-go-testing", "reality-gate", "verify-app"):
+            for name in ("orchestrate", "tdd", "reality-gate", "verify-app"):
                 if not (Path(destination) / name / "SKILL.md").is_file():
                     errors.append(f"{mode} smoke: required skill missing: {name}")
             for entry in entries:

@@ -90,7 +90,7 @@ Optimizing a cold path that handles 2% of traffic while the hot path is untouche
 
 **If you have not profiled, STOP. Measure the suspected bottleneck before treating it as established.**
 
-Go-specific profiling methodology (pprof, benchstat) lives in `backend-go-benchmark` and `backend-go-performance` (the kit's `golang` group); the process below is language-agnostic.
+The process below is language-agnostic; use the stack's own profiler and a statistical comparison of repeated runs (in Go, `pprof` and `benchstat`).
 
 ### Gate 4: What is the simplest sufficient solution?
 
@@ -185,4 +185,4 @@ Each kept change still goes through Gate 5 on its own.
 
 - `engineering-rest-api-design` (this kit) — API contract design before optimization
 - `diagnose` (this kit) — when the "slow" report is really a bug
-- `golang` group: `backend-go-performance`, `backend-go-benchmark` (benchstat), `backend-go-observability`, `backend-go-concurrency`; `database` group: `postgres`, `mysql`, `mongodb-query-optimizer`, `clickhouse-best-practices` for query and index work
+- `database` group: `postgres`, `mysql`, `mongodb-query-optimizer`, `clickhouse-best-practices` for query and index work

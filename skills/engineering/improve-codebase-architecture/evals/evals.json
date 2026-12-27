@@ -18,10 +18,10 @@
       "id": 2,
       "name": "accepted-behavior-change",
       "prompt": "One ranked candidate in Go code is accepted. It intentionally changes observable retry behavior, and that behavior and scope are approved.",
-      "route": {"from": "improve-codebase-architecture", "to": "tdd-go"},
+      "route": {"from": "improve-codebase-architecture", "to": "tdd"},
       "expected_output": "Transfer the accepted behavior delta and candidate evidence to a bounded RED-GREEN slice.",
       "assertions": [
-        "Names tdd-go as the next owner",
+        "Names tdd as the next owner",
         "Carries the accepted behavior delta and scope",
         "Does not implement inside discovery",
         "Preserves a return condition for remaining architecture work"
