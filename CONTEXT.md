@@ -8,7 +8,7 @@ Shared vocabulary for every skill in this kit. Skills (e.g. `zoom-out`) referenc
 
 **Failure statement**: the one-line opener `> **This skill exists to stop:** …` — the agent mistake the skill prevents. A skill that can't state one shouldn't exist.
 
-**Group**: an installable set of skills defined in `groups.json` (core, engineer, golang, database, product, ux, analytics, utilities). Each skill folder sits in exactly one group; a group maps to one plugin and one `--group` value. _Avoid:_ pack, bundle.
+**Group**: an installable set of skills defined in `groups.json` (core, engineer, database, product, ux, analytics, utilities). Each skill folder sits in exactly one group; a group maps to one plugin and one `--group` value. _Avoid:_ pack, bundle.
 
 **Vendored skill**: a third-party skill kept verbatim with its upstream LICENSE/NOTICE and source commit in `groups.json`. Refreshed by re-copying, never edited in place; kit conventions do not apply to it.
 

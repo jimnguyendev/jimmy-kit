@@ -12,7 +12,7 @@ from pathlib import Path
 SKILLS = (
     "engineering-design-thinking",
     "improve-codebase-architecture",
-    "tdd-go",
+    "tdd",
     "zero-tech-debt",
 )
 
@@ -64,7 +64,7 @@ def main() -> None:
     installed_root = root / ".agents" / "skills"
 
     def skill_dir(name: str) -> Path:
-        # Installed copies are flat; the kit groups skills by category (tdd-go lives in skills/golang).
+        # Installed copies are flat; the kit groups skills by category.
         if installed_root.is_dir():
             return installed_root / name
         found = sorted((root / "skills").glob(f"*/{name}"))

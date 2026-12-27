@@ -1,6 +1,6 @@
 {
   "name": "jimmy-kit",
-  "description": "99 skills for AI agents — routing dispatcher, quality gates, product, UX, analytics, engineering, Go and database (MySQL, PostgreSQL, MongoDB, ClickHouse).",
+  "description": "70 skills for AI agents — routing dispatcher, quality gates, product, UX, analytics, engineering and database (MySQL, PostgreSQL, MongoDB, ClickHouse).",
   "version": "0.10.2",
   "author": {
     "name": "jimnguyendev",
@@ -15,7 +15,7 @@
     "database",
     "engineering",
     "go",
-    "golang",
+    "tdd",
     "jtbd",
     "mongodb",
     "mysql",
@@ -31,7 +31,6 @@
     "./skills/analytics/",
     "./skills/database/",
     "./skills/engineering/",
-    "./skills/golang/",
     "./skills/process/",
     "./skills/product/",
     "./skills/productivity/",

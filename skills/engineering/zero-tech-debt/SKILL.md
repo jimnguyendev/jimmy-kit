@@ -16,8 +16,6 @@ user-invocable: true
 
 Output: a smaller accepted structure with verified external behavior unchanged and a compatibility/deletion ledger.
 
-> 🧩 **Go group:** the `backend-go-*` skills referenced below (testing, testify, design-patterns, performance, observability…) ship in this kit's `golang` group. Install that group to load them; where they are absent, apply the project's own Go conventions instead.
-
 Make the scoped area look as though the intended product and architecture had existed from day one, while preserving every verified external contract.
 
 "Zero tech debt" is a direction, not permission for a rewrite. Intentional compatibility is part of the interface. Unknown compatibility is a blocker, not dead code.
@@ -27,8 +25,7 @@ Make the scoped area look as though the intended product and architecture had ex
 - Use `engineering-design-thinking` first when the problem, options, or end state are not accepted. This skill does not discover product requirements.
 - Use `codebase-design` to judge module depth, interface size, seam placement, adapters, leverage, locality, and the deletion test.
 - Use `improve-codebase-architecture` to discover and prioritize architecture candidates. This skill executes one agreed, bounded candidate.
-- Use `tdd-go` when Go behavior changes or a bug is being fixed; for non-Go code use the target project's test-first workflow. For a pure refactor, keep existing behavior tests green after every small step.
-- Use `backend-go-testing` for Go test mechanics and the repository's unit/integration conventions.
+- Use `tdd` (or the target project's own test-first workflow) when behavior changes or a bug is being fixed. For a pure refactor, keep existing behavior tests green after every small step.
 
 ## Routing contract
 

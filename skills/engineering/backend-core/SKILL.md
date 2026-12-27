@@ -111,7 +111,6 @@ Circular dependencies indicate a boundary problem, not a tooling inconvenience.
 ## Routing
 
 - For full design thinking process on large features, use `engineering-design-thinking`.
-- For Go implementation details, move to the relevant `backend-go-*` skill.
-- For Go package structure and feature-first layout decisions, prefer `backend-go-project-layout`.
+- For implementation, use `tdd` and the target repository's own conventions.
 - For REST API contract design, use `engineering-rest-api-design`.
 - For performance optimization, use `engineering-perf-optimization-process`.

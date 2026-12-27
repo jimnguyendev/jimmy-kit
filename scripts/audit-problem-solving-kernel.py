@@ -57,8 +57,8 @@ def main() -> int:
             design_dir / "references" / "skill-routing.md",
             design_dir / "scripts" / "validate_routing.py",
             design_dir / "evals" / "evals.json",
-            root / "skills" / "golang" / "tdd-go" / "SKILL.md",
-            root / "skills" / "golang" / "tdd-go" / "evals" / "evals.json",
+            root / "skills" / "engineering" / "tdd" / "SKILL.md",
+            root / "skills" / "engineering" / "tdd" / "evals" / "evals.json",
             root / "skills" / "engineering" / "zero-tech-debt" / "SKILL.md",
             root / "skills" / "engineering" / "zero-tech-debt" / "evals" / "evals.json",
             root / "skills" / "engineering" / "improve-codebase-architecture" / "SKILL.md",
@@ -190,7 +190,7 @@ def main() -> int:
                 for skill in (
                     "engineering-design-thinking",
                     "improve-codebase-architecture",
-                    "tdd-go",
+                    "tdd",
                     "zero-tech-debt",
                 )
             ),
@@ -203,7 +203,7 @@ def main() -> int:
                 for skill in (
                     "engineering-design-thinking",
                     "improve-codebase-architecture",
-                    "tdd-go",
+                    "tdd",
                     "zero-tech-debt",
                 )
             ),

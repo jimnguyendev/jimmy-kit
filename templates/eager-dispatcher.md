@@ -33,8 +33,8 @@ Dose the workflow before following the map:
 | retro / lessons / post-mortem / A/B ended | `retrospective` → `decision-log` |
 | stuck after 3+ attempts / complexity spiraling | `problem-solving` |
 | prove it works in the real app · agent keeps asking a human to run/click/paste · make this repo verifiable by agents · verify skill is stale | `verify-app` |
-| Go code / Go tests / Go review / go.mod / golangci-lint | `tdd-go` for new behavior, else the matching `backend-go-*` skill (`golang` group) |
-| MySQL / PostgreSQL / MongoDB / ClickHouse schema, index, slow query, connection pool | the matching `database` group skill (`mysql`, `postgres`, `mongodb-*`, `clickhouse-*`); Go data-access code → `backend-go-database` |
+| write a test first / which layer to test / what to mock / implement accepted behavior | `tdd` |
+| MySQL / PostgreSQL / MongoDB / ClickHouse schema, index, slow query, connection pool | the matching `database` group skill (`mysql`, `postgres`, `mongodb-*`, `clickhouse-*`) |
 | catch me up / what happened / I'm back · first message after a compaction or long silence · about to ask the owner to decide or approve | `ketchup` (catch-up, decision brief) |
 | tests pass but QA / real DB / real UI fails · acceptance criteria for a packet touching SQL, config, or response shape · "integration green" · regression replay suite | `reality-gate` |
 

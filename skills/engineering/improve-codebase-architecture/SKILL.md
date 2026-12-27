@@ -26,7 +26,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 ## Routing contract
 
-Read [skill-routing.md](../engineering-design-thinking/references/skill-routing.md) before transferring ownership. Route unsettled behavior, contracts, boundaries, or authority to `engineering-design-thinking`; accepted Go behavior changes to `tdd-go`; accepted non-Go behavior to the target project's test-first workflow; and one accepted behavior-preserving candidate to `zero-tech-debt`.
+Read [skill-routing.md](../engineering-design-thinking/references/skill-routing.md) before transferring ownership. Route unsettled behavior, contracts, boundaries, or authority to `engineering-design-thinking`; accepted behavior changes to the target project's test-first workflow if it names one, else to `tdd`; and one accepted behavior-preserving candidate to `zero-tech-debt`.
 
 ## Process
 
