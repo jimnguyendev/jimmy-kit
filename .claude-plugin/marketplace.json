@@ -1,6 +1,6 @@
 {
   "name": "jimmy-kit",
-  "description": "Jimmy Kit — 70 skills for AI agents, installable whole or by group.",
+  "description": "Jimmy Kit — 61 skills for AI agents, installable whole or by group.",
   "owner": {
     "name": "jimnguyendev",
     "url": "https://github.com/jimnguyendev/jimmy-kit"
@@ -9,8 +9,8 @@
     {
       "name": "jimmy-kit",
       "source": "./",
-      "description": "All 70 skills (every group).",
-      "version": "0.10.2"
+      "description": "All 61 skills (every group).",
+      "version": "0.11.0"
     },
     {
       "name": "core",
@@ -30,15 +30,6 @@
         "./"
       ],
       "description": "Stack-agnostic engineering: tdd, verify-app, design thinking, domain modeling, codebase design, diagnose, triage, prototype, REST API design, performance process, reality-gate, backend-core, kafka-patterns, no-comments. (16 skills)"
-    },
-    {
-      "name": "database",
-      "source": "./skills/database",
-      "strict": false,
-      "skills": [
-        "./"
-      ],
-      "description": "MySQL, PostgreSQL, MongoDB and ClickHouse: schema design, indexing, query tuning, connections, local ClickHouse. (9 skills)"
     },
     {
       "name": "product",

@@ -191,7 +191,7 @@ def expected_manifests(catalog: dict) -> tuple[dict, dict]:
     dirs = sorted({d for g in catalog["groups"].values() for d in g["dirs"]})
     plugin["skills"] = ["./" + d + "/" for d in dirs]
     plugin["description"] = (f"{total} skills for AI agents — routing dispatcher, quality gates, product, UX, "
-                             "analytics, engineering and database (MySQL, PostgreSQL, MongoDB, ClickHouse).")
+                             "analytics and engineering.")
     main = market["plugins"][0]
     main["source"] = "./"
     main["version"] = plugin["version"]

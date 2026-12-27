@@ -18,6 +18,7 @@ Dose the workflow before following the map:
 | proposed solution is named but stakeholder / actual state / expected state / evidence is unclear | `engineering-design-thinking` → Problem Frame |
 | build / implement / create / add / ship / feature | `change-tiers` → (spec? if none: `prd`) → engineering skills → `quality-gates` |
 | fix / bug / error / crash / failing / debug | `diagnose` |
+| slow / latency / throughput / load target | slower than before → `diagnose`; a target to reach → `engineering-perf-optimization-process` |
 | architect / redesign / migrate / rewrite / "which technology" | `architect` → `decision-log` |
 | understand / research / interview / user needs / jobs | `jtbd` (+ `ux-discovery`) |
 | design / wireframe / brief / PRD / prototype / mockup | `ux-brief` / `prd` / `prototype` |
@@ -34,7 +35,6 @@ Dose the workflow before following the map:
 | stuck after 3+ attempts / complexity spiraling | `problem-solving` |
 | prove it works in the real app · agent keeps asking a human to run/click/paste · make this repo verifiable by agents · verify skill is stale | `verify-app` |
 | write a test first / which layer to test / what to mock / implement accepted behavior | `tdd` |
-| MySQL / PostgreSQL / MongoDB / ClickHouse schema, index, slow query, connection pool | the matching `database` group skill (`mysql`, `postgres`, `mongodb-*`, `clickhouse-*`) |
 | catch me up / what happened / I'm back · first message after a compaction or long silence · about to ask the owner to decide or approve | `ketchup` (catch-up, decision brief) |
 | tests pass but QA / real DB / real UI fails · acceptance criteria for a packet touching SQL, config, or response shape · "integration green" · regression replay suite | `reality-gate` |
 

@@ -25,5 +25,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-Vendored database skills carry their own LICENSE (and NOTICE where upstream ships one) inside each folder; sources and commits are listed in `groups.json`.

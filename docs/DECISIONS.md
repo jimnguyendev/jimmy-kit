@@ -1,6 +1,17 @@
 # Decision log — Jimmy Kit
 > Newest first. Each entry: decision · why · rejected alternatives with losing reasons.
 
+## 2026-12-27 · K38 — routes for the everyday engineering requests; an empty layout sweep is exit 2; release 0.11.0
+**Decision:** `docs/OPERATING-WORKFLOW.md` gains five chains (bug, accepted behavior, web screen, slowness, owner decision). The eager dispatcher gains a row for slowness. `layout_sweep.mjs` exits 2 when the route file lists no routes. The release is 0.11.0 because K36 and K37 remove groups and skill names.
+**Why:** a review of the 27/12 merges found that the 15 chains covered product, UX and analytics requests but not a bug, a feature or a screen; removing the `database` group took away the only dispatcher row that mentioned a slow query; and a sweep over `[]` printed nothing and exited 0, against the kit's own rule that unverifiable is never a pass.
+**Rejected:** one file per chain, like pstack's playbooks (the steps already live in the skills; a second copy would drift).
+
+## 2026-12-27 · K37 — the `database` group is removed (61 skills)
+**Decision:** Remove the nine vendored skills in `skills/database` (`mysql`, `postgres`, three ClickHouse, four MongoDB), their group, their dispatcher row and their mention in `engineering-perf-optimization-process`. `groups.json` keeps an empty `vendored` map, so the vendoring rules and checks still work for a later addition.
+**Why:** the owner does not need them. They were copies of public upstream skills (planetscale/database-skills, ClickHouse/agent-skills, mongodb/agent-skills), so a repository that wants one can install it from there.
+**Rejected:** keeping the group as optional (it still counts in the full install and has to be refreshed by hand).
+**Consequence:** a consumer that syncs the `database` group by name must drop it from its list. The last revision with the group is `364d92b`.
+
 ## 2026-12-27 · K36 — the Go pack is removed; `tdd-go` becomes `tdd` for any stack (70 skills)
 **Decision:** Remove the `golang` group (27 `backend-go-*` skills and `capture-knowledge-go`) and `backend-go-database`. `tdd-go` moves to `skills/engineering/tdd`, applies to every stack, and yields to a test-first workflow the target project names. Traps worth keeping (clock, sampled statistics, container skips, `synctest`) are in `tdd/references/stacks.md`.
 **Why:** in the owner's local Claude Code and Codex transcripts, `tdd-go` was opened in 5 sessions, `backend-go-testing` in 2 and the other 28 in none. The pack was also wrong in places: it taught `synctest.Run`, which current Go no longer has; it recommended sqlc, dependency-injection libraries and asking for an architecture, against the team's fixed choices; and `backend-go-testing` advised mocking interfaces where `tdd-go` forbids it. The team's Go starter kit already states its conventions in its own AGENTS.md. TypeScript work had no test-first owner.

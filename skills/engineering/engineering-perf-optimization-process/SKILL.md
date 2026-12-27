@@ -185,4 +185,3 @@ Each kept change still goes through Gate 5 on its own.
 
 - `engineering-rest-api-design` (this kit) — API contract design before optimization
 - `diagnose` (this kit) — when the "slow" report is really a bug
-- `database` group: `postgres`, `mysql`, `mongodb-query-optimizer`, `clickhouse-best-practices` for query and index work
