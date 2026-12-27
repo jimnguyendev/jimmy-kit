@@ -232,6 +232,32 @@ def main() -> int:
                     if path.name != "SCENARIO.md" and "codex-orchestration" in path.read_text(encoding="utf-8").lower():
                         errors.append(f"{mode} smoke: removed plugin reference distributed: {path}")
 
+    kit = [sys.executable, str(root / "scripts" / "kit.py")]
+    with tempfile.TemporaryDirectory(prefix="jimmy-kit-refs-") as destination:
+        def refs(*extra: str) -> subprocess.CompletedProcess:
+            return subprocess.run(kit + ["refs", "--target", destination, *extra],
+                                  capture_output=True, text=True, check=False)
+        if refs().returncode != 2:
+            errors.append("refs smoke: an empty target must be unverifiable (exit 2)")
+        subprocess.run(kit + ["install", "--group", "core", "--target", destination], capture_output=True, check=False)
+        partial = refs()
+        if partial.returncode != 1 or "MISSING ux-review: named by" not in partial.stdout:
+            errors.append("refs smoke: a core-only install must report ux-review as missing")
+        subprocess.run(kit + ["install", "--target", destination], capture_output=True, check=False)
+        if refs("--file", str(root / "templates" / "eager-dispatcher.md")).returncode != 0:
+            errors.append("refs smoke: a full install must have no missing skill")
+        broken = Path(destination) / "ketchup"
+        broken.unlink()
+        broken.mkdir()
+        (broken / "SKILL.md").write_text("copied skill\n", encoding="utf-8")
+        (broken / "notes.md").symlink_to(broken / "gone.md")
+        if refs().returncode != 2:
+            errors.append("refs smoke: an unreadable skill file must be unverifiable (exit 2)")
+        advisory = subprocess.run(kit + ["install", "--group", "ux", "--target", destination],
+                                  capture_output=True, text=True, check=False)
+        if advisory.returncode != 0 or "could not be checked" not in advisory.stdout:
+            errors.append("install smoke: an unreadable skill file must warn, not fail a finished install")
+
     if errors:
         for error in errors:
             print(f"[FAIL] {error}")

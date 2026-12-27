@@ -39,6 +39,7 @@ not need a classifier subagent. Topic words alone do not determine the workflow.
 | Accepted behavior needs implementation | Appropriate engineering skill; `tdd-go` only for Go |
 | A bug needs diagnosis | `diagnose` |
 | A document or code needs review | `independent-review` |
+| Why a screen feels awkward, or which of two designs is better | `product-taste` |
 | An existing UI needs usability review | `ux-review`; conversion questions use `ux-cro-audit` |
 | A web screen or component is built or changed, or the user corrects one | Frontend UI rule below |
 | A retention bottleneck is unknown | `growth-markov-duolingo`; other analytics only if needed |
@@ -53,10 +54,24 @@ Applies to every tier when a task adds or changes a web screen or component. The
 
 - Before building: read the project's `DESIGN.md` if it has one, then `emil:emil-design-eng`.
 - Before the walk: `emil:break-ui` and `emil:fix-layout-shift` on realistic worst-case data from the target environment.
+- Before the walk: the scan check below, on several real rows; for a screen without rows (a login form), on its main states: empty, filled, error.
 - Done evidence names what each found and what was fixed. A skipped check makes the UI claim unverifiable (`quality-gates` exit 2).
 - The user corrects a screen: `emil:learn-taste` writes the rule into the project's `DESIGN.md` in the same session.
+- The correction also names its siblings: find the other screens with the same cause or a separate implementation of the same thing (comments, history, form, field rendering), fix those inside the accepted scope, list the rest.
+- A rule written into `DESIGN.md` states its scope and the correction behind it, so it is not applied where it does not belong.
 - Skills not installed: say so, apply the same checks by hand, and give the install line.
 - A miss that code can detect (a token, a banned pattern) becomes a project lint or a path-limited gate (`retrospective` §4), not another sentence.
+
+### Scan check
+
+A screen can pass lint, layout and accessibility tooling and still be hard to use. Look at the rendered screen, not the JSON or the component, and answer:
+
+1. Who reads this, and what must they spot first? State it; mark it as an assumption if nobody said so.
+2. Does that stand out? Ordinary values (active, signed, official) stay neutral. Strong colour is for what needs action, normally one status per row.
+3. Can it be read? Measure text contrast: at least 4.5:1 for normal text and 3:1 for large text (24px, or 18.66px bold), in every theme the product ships. Meaning survives without colour.
+4. Do the words work in place? Two labels on the same screen must not be confusable ("Status" next to "Work status"), and one concept keeps one name across screens.
+
+It applies equally to screens an agent produces through configuration (tables, forms, option colours, field names). Fix a bad value where it is chosen. Colours and names a customer chose are theirs: report the problem, do not override them in the renderer. `ux-review` covers a deeper review; `ux-writing` covers the wording.
 
 ## When to ask
 
@@ -74,7 +89,7 @@ question with a recommendation. A routing menu is optional, not a default gate.
 - "Improve onboarding conversion" → inspect the available funnel and experience;
   ask only if missing evidence prevents a meaningful next step.
 - "Change the button color to blue" → Tier 1; make and inspect the change.
-- "Add a filter bar to the orders list" → Frontend UI rule: `DESIGN.md` and `emil:emil-design-eng`, build, then `emil:break-ui` and `emil:fix-layout-shift` before the walk.
+- "Add a filter bar to the orders list" → Frontend UI rule: `DESIGN.md` and `emil:emil-design-eng`, build, then `emil:break-ui`, `emil:fix-layout-shift` and the scan check before the walk.
 
 ## The failure this prevents
 

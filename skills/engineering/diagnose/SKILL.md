@@ -77,6 +77,8 @@ If you cannot state the prediction, the hypothesis is a vibe — discard or shar
 
 **Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it — proceed with your ranking if the user is AFK.
 
+**When the symptom is on a screen,** the hypotheses cover the layers the value passes through: stored data or configuration, backend, shared renderer, this screen. Name the layer with evidence before proposing a fix; hiding the symptom on the screen leaves a wrong value wrong everywhere else.
+
 ## Phase 4 — Instrument
 
 Each probe must map to a specific prediction from Phase 3. **Change one variable at a time.**
@@ -107,12 +109,17 @@ If a correct seam exists:
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
+### Look for siblings
+
+The user reported one instance; the cause may have more. Once it is confirmed, search for it: other callers of the faulty code, copies of the same pattern, separate implementations of the same feature. Fix the ones inside the accepted scope and list the rest with their location. Finding more does not authorize a wider change.
+
 ## Phase 6 — Cleanup + post-mortem
 
 Required before declaring done:
 
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented)
+- [ ] Siblings searched: the search used, what was fixed, what was only reported
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message — so the next debugger learns
