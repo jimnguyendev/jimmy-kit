@@ -1,7 +1,7 @@
 {
   "name": "jimmy-kit",
-  "description": "95 skills for AI agents — routing dispatcher, quality gates, product, UX, analytics, engineering, Go and database (MySQL, PostgreSQL, MongoDB, ClickHouse).",
-  "version": "0.2.0",
+  "description": "99 skills for AI agents — routing dispatcher, quality gates, product, UX, analytics, engineering, Go and database (MySQL, PostgreSQL, MongoDB, ClickHouse).",
+  "version": "0.10.2",
   "author": {
     "name": "jimnguyendev",
     "url": "https://github.com/jimnguyendev/jimmy-kit"

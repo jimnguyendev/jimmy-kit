@@ -11,7 +11,7 @@ npx skills add jimnguyendev/jimmy-kit -y -g      # everything, globally, no prom
 npx skills add jimnguyendev/jimmy-kit --skill product-council --skill okr-outcome-architect
 python3 scripts/kit.py npx --group core,golang,database --agent codex   # from a clone: print the command for whole groups
 ```
-Uses the open-source `skills` CLI (skills.sh). It clones the repo, finds all 95 `SKILL.md`, and writes them into the right folder for each agent you select (`.claude/skills`, `.agents/skills`, `.cursor/skills`, …). Re-run to update. No clone or symlink to manage.
+Uses the open-source `skills` CLI (skills.sh). It clones the repo, finds all 99 `SKILL.md`, and writes them into the right folder for each agent you select (`.claude/skills`, `.agents/skills`, `.cursor/skills`, …). Re-run to update. No clone or symlink to manage.
 
 ### Claude Code plugin (namespaced skills, updates via `/plugin`)
 ```text
@@ -54,6 +54,14 @@ Only need a subset? Copy the folders you want: `cp -r vendor/jimmy-kit/skills/pr
 
 `scripts/list-skills.sh` prints every skill with its one-line description.
 
+### Installed only part of the kit? Check the hand-offs
+Skills point to each other. With a subset, `routing` can send the agent to a skill that is not there. List those:
+```bash
+python3 scripts/kit.py refs --target <repo>/.claude/skills --file <repo>/AGENTS.md
+python3 scripts/kit.py refs --target <repo>/.claude/skills --allow constitution,architect   # left out on purpose
+```
+Exit 0: nothing missing. Exit 1: missing skills, each with the skills that name it. Exit 2: nothing to check. Run it at the end of a repo's own sync script. Skills outside the kit (`emil:*`) are not checked.
+
 ## 2. Where the kit writes
 Everything a skill produces goes under **`.jimmy/`** in the repo you are working in — never into your `docs/`:
 
@@ -68,7 +76,7 @@ Everything a skill produces goes under **`.jimmy/`** in the repo you are working
 Add `.jimmy/` to `.gitignore` if you don't want it tracked; most teams track `decisions.md`, `adr/` and `constitution.md` and ignore `work/`.
 
 ## 3. Make routing always-on (recommended)
-Installing skills gives the agent 95 tools it *can* pick up; it does not force routing through them. To get always-on problem-state and dosage routing, append the eager dispatcher block to your repo's instructions file once:
+Installing skills gives the agent 99 tools it *can* pick up; it does not force routing through them. To get always-on problem-state and dosage routing, append the eager dispatcher block to your repo's instructions file once:
 ```bash
 cat vendor/jimmy-kit/templates/eager-dispatcher.md >> AGENTS.md   # or ~/jimmy-kit/…
 ```

@@ -1,5 +1,13 @@
 # Scenario — diagnose
 
+## 2026-12-27 layer and siblings scenario (written BEFORE skill changes)
+
+**Status:** [EXIT 2 — specified; independent application not yet recorded].
+
+**Input:** "The record page shows the title twice. Is that the UI or the configuration?"
+
+**Expected:** Traces the value from stored configuration to the screen and names the layer with evidence before proposing a fix, instead of proposing to delete one block. Once the cause is confirmed, searches for the same cause in other places, fixes those inside the accepted scope and lists the rest.
+
 ## 2026-10-07 verify-recipe reuse scenario (written BEFORE skill changes)
 
 **Status:** [EXIT 2 — specified; independent application not yet recorded for this revision].

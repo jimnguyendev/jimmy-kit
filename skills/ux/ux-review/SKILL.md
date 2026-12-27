@@ -33,7 +33,7 @@ Heuristic BUILD uses the Critical Four plus relevant accessibility checks; ARCHI
 
 ## Output and completion
 
-Return mode, scope, evidence, findings, and remaining evidence gaps. Keep durable handoff artifacts under `.jimmy/work/<feature>/`: `current-design-system.md`, `design-evaluation.md`, or `heuristic-assessment.md`. A small standalone answer may stay inline. Complete when the requested decision has enough evidence and relevant checks are reported honestly; more modes are not a completion requirement.
+Return mode, scope, evidence, findings, and remaining evidence gaps. Keep durable handoff artifacts under `.jimmy/work/<feature>/`: `current-design-system.md`, `design-evaluation.md`, or `heuristic-assessment.md`. A small standalone answer may stay inline. Complete when the requested decision has enough evidence and relevant checks are reported honestly; more modes are not a completion requirement. Building the changes a review asks for follows `routing`'s Frontend UI rule.
 
 ## Applied context (edtech) — kit notes
 

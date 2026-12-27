@@ -1,14 +1,14 @@
 {
   "groups": {
     "core": {
-      "description": "Routing, change tiers, quality gates, decisions, independent review, retrospectives, plus session tools (grilling, handoff, ketchup, orchestrate, write-a-skill, zoom-out).",
+      "description": "Routing, change tiers, quality gates, decisions, independent review, retrospectives, plus session tools (grilling, handoff, ketchup, log-papercut, orchestrate, session-audit, write-a-skill, zoom-out).",
       "dirs": [
         "skills/process",
         "skills/productivity"
       ]
     },
     "engineer": {
-      "description": "Stack-agnostic engineering: verify-app, design thinking, domain modeling, codebase design, diagnose, triage, prototype, REST API design, performance process, reality-gate, backend-core, kafka-patterns.",
+      "description": "Stack-agnostic engineering: verify-app, design thinking, domain modeling, codebase design, diagnose, triage, prototype, REST API design, performance process, reality-gate, backend-core, kafka-patterns, no-comments.",
       "dirs": [
         "skills/engineering"
       ]
@@ -26,7 +26,7 @@
       ]
     },
     "product": {
-      "description": "Product discovery and strategy: JTBD, opportunity map, PRD, problem solving, OKRs, product council, growth loops, subscription paywall, GTM, vision, strategy.",
+      "description": "Product discovery and strategy: product taste, JTBD, opportunity map, PRD, problem solving, OKRs, product council, growth loops, subscription paywall, GTM, vision, strategy.",
       "dirs": [
         "skills/product"
       ]

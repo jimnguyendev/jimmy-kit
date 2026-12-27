@@ -45,7 +45,8 @@ choice that remains open; do not reopen decisions already accepted by the user.
 Tier 1 needs no kit manifest, spec, or routing menu. Apply the target project's
 actual controls and a relevant check. This kit does not install hooks or a manifest
 state machine. A tiny behavior change can still have a large blast radius, so
-inspect that risk instead of using line count as the shortcut.
+inspect that risk instead of using line count as the shortcut. A change to a web screen
+or component follows `routing`'s Frontend UI rule at every tier.
 
 ## Rationalizations that do not survive contact
 

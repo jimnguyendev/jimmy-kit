@@ -1,6 +1,6 @@
 {
   "name": "jimmy-kit",
-  "description": "Jimmy Kit — 95 skills for AI agents, installable whole or by group.",
+  "description": "Jimmy Kit — 99 skills for AI agents, installable whole or by group.",
   "owner": {
     "name": "jimnguyendev",
     "url": "https://github.com/jimnguyendev/jimmy-kit"
@@ -9,8 +9,8 @@
     {
       "name": "jimmy-kit",
       "source": "./",
-      "description": "All 95 skills (every group).",
-      "version": "0.2.0"
+      "description": "All 99 skills (every group).",
+      "version": "0.10.2"
     },
     {
       "name": "core",
@@ -20,7 +20,7 @@
         "./process/",
         "./productivity/"
       ],
-      "description": "Routing, change tiers, quality gates, decisions, independent review, retrospectives, plus session tools (grilling, handoff, ketchup, orchestrate, write-a-skill, zoom-out). (17 skills)"
+      "description": "Routing, change tiers, quality gates, decisions, independent review, retrospectives, plus session tools (grilling, handoff, ketchup, log-papercut, orchestrate, session-audit, write-a-skill, zoom-out). (19 skills)"
     },
     {
       "name": "engineer",
@@ -29,7 +29,7 @@
       "skills": [
         "./"
       ],
-      "description": "Stack-agnostic engineering: verify-app, design thinking, domain modeling, codebase design, diagnose, triage, prototype, REST API design, performance process, reality-gate, backend-core, kafka-patterns. (14 skills)"
+      "description": "Stack-agnostic engineering: verify-app, design thinking, domain modeling, codebase design, diagnose, triage, prototype, REST API design, performance process, reality-gate, backend-core, kafka-patterns, no-comments. (15 skills)"
     },
     {
       "name": "golang",
@@ -56,7 +56,7 @@
       "skills": [
         "./"
       ],
-      "description": "Product discovery and strategy: JTBD, opportunity map, PRD, problem solving, OKRs, product council, growth loops, subscription paywall, GTM, vision, strategy. (11 skills)"
+      "description": "Product discovery and strategy: product taste, JTBD, opportunity map, PRD, problem solving, OKRs, product council, growth loops, subscription paywall, GTM, vision, strategy. (12 skills)"
     },
     {
       "name": "ux",

@@ -12,6 +12,7 @@ description: "Use when an A/B test just ended (win or lose — run it either way
 ## 🤖 0. HOW TO USE (agent workflow)
 **A. A/B test retro:** compare the original bet ("we believed X would move KR Y by Z because…") with actuals; if multiple variables were mixed, report "result unreadable" instead of inventing a conclusion.
 **B. Incident post-mortem:** 5-whys to the root; lesson in strict WHEN/CHECK/BECAUSE form; log it in the team lesson book.
+**UI correction:** a user's correction of a screen becomes a rule in the project's `DESIGN.md` through `emil:learn-taste` in the same session (`routing` Frontend UI rule).
 **C. Mint new rules:** every rule must trace to a real failure (date/ticket/witness — kaizen) AND answer "what mechanism keeps it" — a rule that's only a reminder gets demoted to SHOULD.
 📄 Full original (203 lines): [sage] skills/sage-reflect/SKILL.md.
 

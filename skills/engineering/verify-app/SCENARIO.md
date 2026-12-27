@@ -84,3 +84,20 @@ exit=0
 ```
 
 Then an admin SPA, 19 entries (14 routes, 1 dialog, 4 builder side panels). First run: 61 findings, of which 59 were false positives (canvas nodes under a floating side panel, nodes inside a CSS-scaled canvas, sr-only switch inputs) — the layer, canvas and sr-only rules were added from that run. Second run: 18 entries ok, 1 entry with 2 `raw-text` findings that are deliberate (chips showing template syntax as examples; to be marked `data-allow-raw`). The fixtures reproduce the two defects that had shipped past 1,300 component tests in that app: a select in a fixed 104 px wrapper overlapping its neighbour, and a 166 px intrinsic-width input inside a 64 px box scrolling a 360 px panel sideways.
+
+### Run 2026-12-27 — routes that do not load, clicks that open nothing
+
+After the script was changed to await navigation and check each click (headless Chromium 153, one tab per run):
+
+```
+bad fixture      exit=1, the same 5 findings as above
+good fixture     exit=0
+click opens text exit=0, with and without "expect"
+HTTP 404         not-loaded: /nope.html — HTTP 404
+no server        not-loaded: /layout-good.html — net::ERR_CONNECTION_REFUSED
+dead button      not-opened: Dead — the click changed nothing on screen
+absent text      not-opened: Absent — no visible element with this text
+wrong panel      not-opened: Start — "Other" did not appear after the click
+```
+
+Limit: a page that changes by itself (a ticking clock) hides a dead click; use `expect` there.

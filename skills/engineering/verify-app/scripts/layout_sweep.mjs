@@ -12,7 +12,8 @@
 // routes.json: [{"name": "settings", "path": "/settings"},
 //               {"name": "journey panel", "path": "/journeys/x", "open": ["Start step"]}]
 //   "open": visible texts clicked in order after load (a real mouse event at the element centre), so
-//   panels and dialogs are measured too. Opt-outs: data-allow-scroll (may scroll sideways), data-allow-overlap,
+//   panels and dialogs are measured too. A click that leaves the DOM unchanged is a finding; use
+//   {"click": "Start step", "expect": "Step settings"} to require a text that must appear. Opt-outs: data-allow-scroll (may scroll sideways), data-allow-overlap,
 //   data-allow-raw (shows template syntax on purpose, e.g. an example chip); <code> and <pre> are skipped.
 // exit: 0 no findings, 1 findings, 2 usage or connection error. Needs Node 22+ (global WebSocket).
 
@@ -64,8 +65,11 @@ const evaluate = async (expression) => {
   return r.result.result.value;
 };
 
-await send('Page.enable');
-await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+for (const [method, params] of [['Page.enable', {}],
+  ['Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }]]) {
+  const r = await send(method, params);
+  if (r.error) { console.error(`CDP setup failed: ${method}: ${r.error.message}`); process.exit(2); }
+}
 
 // Runs in the page. Returns findings for the current screen.
 const MEASURE = `(() => {
@@ -123,38 +127,47 @@ const MEASURE = `(() => {
 
 const report = [];
 for (const route of routes) {
-  send('Page.navigate', { url: args.base + route.path });
-  await sleep(Number(route.waitMs ?? 2500));
+  // Await the navigation: otherwise a failed one leaves the previous route on screen to be measured.
+  const nav = await send('Page.navigate', { url: args.base + route.path });
+  const navError = nav.error?.message ?? nav.result?.errorText;
+  if (!navError) await sleep(Number(route.waitMs ?? 2500));
   // A loaded box under load can need longer than waitMs: wait up to 15 s for a body with text.
   // An error page (HTTP >= 400, a stale dev server on the port) is a finding, never "ok".
-  let load = null;
-  for (let i = 0; i < 30; i++) {
+  let load = null, loadError = '';
+  for (let i = 0; i < 30 && !navError; i++) {
     load = await evaluate(`(() => ({ ready: document.readyState === 'complete' && !!document.body && document.body.innerText.trim().length > 0,
-      status: performance.getEntriesByType('navigation')[0]?.responseStatus ?? 0 }))()`).catch(() => null);
+      status: performance.getEntriesByType('navigation')[0]?.responseStatus ?? 0 }))()`)
+      .catch((err) => { loadError = err.message; return null; });
     if (load?.ready) break;
     await sleep(500);
   }
   if (!load?.ready || load.status >= 400) {
-    const detail = load?.status >= 400 ? `HTTP ${load.status}` : 'no body with text after 15 s';
+    const detail = navError ?? (load?.status >= 400 ? `HTTP ${load.status}`
+      : `no body with text after 15 s${!load && loadError ? ` (${loadError})` : ''}`);
     report.push({ name: route.name ?? route.path, path: route.path, findings: [{ kind: 'not-loaded', where: route.path, detail }] });
     console.log(`FAIL ${route.name ?? route.path} (1)\n     not-loaded: ${route.path} — ${detail}`);
     continue;
   }
   const missing = [];
-  for (const text of route.open ?? []) {
+  for (const step of route.open ?? []) {
+    const text = step.click ?? step;
     const point = await evaluate(`(() => { const t = ${JSON.stringify(text)};
       const hits = [...document.querySelectorAll('button,a,[role=tab],[role=option],[role=menuitem],li,td,div,span,label')]
         .filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (e.innerText || e.getAttribute('aria-label') || '').trim() === t; })
         .sort((a, b) => a.innerText.length - b.innerText.length);
       if (!hits.length) return null; hits[0].scrollIntoView({ block: 'center' });
       const b = hits[0].getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`);
-    if (!point) { missing.push(text); continue; }
+    if (!point) { missing.push([text, 'no visible element with this text']); continue; }
+    const before = await evaluate('document.body.innerHTML');
     for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased'])
       await send('Input.dispatchMouseEvent', { type, x: point.x, y: point.y, button: 'left', clickCount: 1 });
     await sleep(900);
+    if (await evaluate('document.body.innerHTML') === before) missing.push([text, 'the click changed nothing on screen']);
+    else if (step.expect && !(await evaluate(`document.body.innerText.includes(${JSON.stringify(step.expect)})`)))
+      missing.push([text, `"${step.expect}" did not appear after the click`]);
   }
   const findings = await evaluate(MEASURE);
-  for (const text of missing) findings.push({ kind: 'not-opened', where: text, detail: 'no visible element with this text' });
+  for (const [where, detail] of missing) findings.push({ kind: 'not-opened', where, detail });
   report.push({ name: route.name ?? route.path, path: route.path, findings });
   console.log(`${findings.length ? 'FAIL' : 'ok  '} ${route.name ?? route.path}${findings.length ? ` (${findings.length})` : ''}`);
   for (const f of findings.slice(0, 8)) console.log(`     ${f.kind}: ${f.where} — ${f.detail}`);

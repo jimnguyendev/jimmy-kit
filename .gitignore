@@ -5,3 +5,6 @@ __pycache__/
 
 # Bản dịch song ngữ cá nhân (không commit)
 .learn-vi/
+
+# Transcript khóa học (nội dung có bản quyền, chỉ giữ local)
+transcripts/

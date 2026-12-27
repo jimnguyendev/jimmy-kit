@@ -50,4 +50,4 @@ Keys stay in English so a linter can read them; values are in the owner's langua
 - Evidence: <link or path>
 ```
 
-Rules a linter can check on this form: every key present and filled; no `<placeholder>` left; at least two options, each with `Cost:` and `Effect:`; every id used anywhere in the brief (`ADR-0017`, `PR #12`, `MR !34`, `#123`, a ticket key like `ABC-42`) also appears in `What it is`. The orchestrate skill's `orchestration_lint.py --phase handoff` checks these. Whether the explanation is good is still a human or judge call.
+Rules a linter can check on this form: every key present and filled; no `<placeholder>` left; at least two options, each with `Cost:` and `Effect:`; every id used anywhere in the brief (`ADR-0017`, `PR #12`, `MR !34`, `#123`, a ticket key like `ABC-42`) also appears in `What it is`. Whether the explanation is good is still a human or judge call.

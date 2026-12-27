@@ -32,6 +32,14 @@ Nielsen, Norman, and Krug. Use alongside code quality review for the affected fl
 - Suggest what to do next
 - Don't expose technical details (HTTP codes, stack traces, field names)
 
+**Scan check (every reviewed screen; the emphasis lines matter most where rows of data repeat):**
+- The reader and what they must spot first are stated; an assumption is marked as one
+- Ordinary values are neutral; strong colour marks what needs action
+- Text contrast is measured, at least 4.5:1 for normal text and 3:1 for large text (24px, or 18.66px bold), in every shipped theme; colours sampled from a screenshot are estimates
+- Meaning survives without colour
+- Labels on the same screen cannot be confused, and one concept keeps one name across screens
+- A bad value is traced to where it is chosen (code, generated configuration, customer's own choice); a customer's choice is reported, not overridden
+
 ### Full Ten (ARCHITECT only — comprehensive review)
 
 In addition to the Critical Four, evaluate:
