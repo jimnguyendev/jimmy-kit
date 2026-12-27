@@ -54,7 +54,7 @@ Applies to every tier when a task adds or changes a web screen or component. The
 
 - Before building: read the project's `DESIGN.md` if it has one, then `emil:emil-design-eng`.
 - Before the walk: `emil:break-ui` and `emil:fix-layout-shift` on realistic worst-case data from the target environment.
-- Before the walk: the scan check below, on several real rows.
+- Before the walk: the scan check below, on several real rows; for a screen without rows (a login form), on its main states: empty, filled, error.
 - Done evidence names what each found and what was fixed. A skipped check makes the UI claim unverifiable (`quality-gates` exit 2).
 - The user corrects a screen: `emil:learn-taste` writes the rule into the project's `DESIGN.md` in the same session.
 - The correction also names its siblings: find the other screens with the same cause or a separate implementation of the same thing (comments, history, form, field rendering), fix those inside the accepted scope, list the rest.
@@ -68,7 +68,7 @@ A screen can pass lint, layout and accessibility tooling and still be hard to us
 
 1. Who reads this, and what must they spot first? State it; mark it as an assumption if nobody said so.
 2. Does that stand out? Ordinary values (active, signed, official) stay neutral. Strong colour is for what needs action, normally one status per row.
-3. Can it be read? Measure text contrast: at least 4.5:1 for normal text, in every theme the product ships. Meaning survives without colour.
+3. Can it be read? Measure text contrast: at least 4.5:1 for normal text and 3:1 for large text (24px, or 18.66px bold), in every theme the product ships. Meaning survives without colour.
 4. Do the words work in place? Two labels on the same screen must not be confusable ("Status" next to "Work status"), and one concept keeps one name across screens.
 
 It applies equally to screens an agent produces through configuration (tables, forms, option colours, field names). Fix a bad value where it is chosen. Colours and names a customer chose are theirs: report the problem, do not override them in the renderer. `ux-review` covers a deeper review; `ux-writing` covers the wording.

@@ -246,6 +246,17 @@ def main() -> int:
         subprocess.run(kit + ["install", "--target", destination], capture_output=True, check=False)
         if refs("--file", str(root / "templates" / "eager-dispatcher.md")).returncode != 0:
             errors.append("refs smoke: a full install must have no missing skill")
+        broken = Path(destination) / "ketchup"
+        broken.unlink()
+        broken.mkdir()
+        (broken / "SKILL.md").write_text("copied skill\n", encoding="utf-8")
+        (broken / "notes.md").symlink_to(broken / "gone.md")
+        if refs().returncode != 2:
+            errors.append("refs smoke: an unreadable skill file must be unverifiable (exit 2)")
+        advisory = subprocess.run(kit + ["install", "--group", "ux", "--target", destination],
+                                  capture_output=True, text=True, check=False)
+        if advisory.returncode != 0 or "could not be checked" not in advisory.stdout:
+            errors.append("install smoke: an unreadable skill file must warn, not fail a finished install")
 
     if errors:
         for error in errors:

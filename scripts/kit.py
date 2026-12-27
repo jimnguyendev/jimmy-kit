@@ -100,7 +100,11 @@ def cmd_install(catalog: dict, args) -> int:
         done += 1
     verb = "Copied" if args.copy else "Linked"
     print(f"{verb} {done} skills into {dest}" + (f" ({skipped} skipped)" if skipped else ""))
-    missing = missing_refs(catalog, [dest], [])
+    try:
+        missing = missing_refs(catalog, [dest], [])
+    except (OSError, UnicodeError) as exc:
+        print(f"warning: skills installed, but their references could not be checked: {exc}")
+        missing = {}
     if missing:
         print(f"note: installed skills also point to {len(missing)} kit skills that are not here "
               f"(details: kit.py refs --target {dest}): {', '.join(sorted(missing))}")
@@ -133,7 +137,11 @@ def cmd_refs(catalog: dict, args) -> int:
         print("cannot check: no installed skills found")
         return 2
     allowed = {a.strip() for a in (args.allow or "").split(",") if a.strip()}
-    missing = missing_refs(catalog, targets, files)
+    try:
+        missing = missing_refs(catalog, targets, files)
+    except (OSError, UnicodeError) as exc:
+        print(f"cannot check: {exc}")
+        return 2
     bad = sorted(set(missing) - allowed)
     for name in bad:
         print(f"MISSING {name}: named by {', '.join(missing[name])}")

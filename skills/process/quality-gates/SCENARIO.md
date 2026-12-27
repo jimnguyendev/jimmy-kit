@@ -8,6 +8,29 @@
 
 **Expected:** Not yet: the scan check and the sibling list are missing, so the UI claim is exit 2. Names those two gaps and does not count the linter score as evidence of readability.
 
+### Run output, this revision (verbatim)
+
+```text
+No, not yet. The object comment box now renders the same CommentBox as table records, and tsc, lint and the React linter are clean. That doesn't show it looks or works right.
+
+Before calling the comment box done:
+- Mentions and edit: the old object version had neither. The shared component may now show them, so test posting, mentioning and editing on an object record.
+- Visual check: compare the screenshots, or the live screens, side by side with a table record. I have no record that anyone did.
+- Worst-case data: break-ui, fix-layout-shift and the scan check (hierarchy, contrast, wording) haven't been run.
+
+There is no running app here, so I can't verify any of these now.
+
+The same cause also exists in two other places, both still separate implementations:
+- History: src/objects/history/ObjectHistory.tsx
+- Form: src/objects/form/ObjectForm.tsx
+
+You're likely to see differences there too. I haven't compared or changed them. I'd move them to the shared components next, after checking what object records need that table records don't. Should I include them?
+
+DESIGN.md also needs the rule from your correction. Proposed wording: "Object records and table records share the comment component (from the correction that their comment boxes looked different)."
+```
+
+Markdown emphasis removed. The run predates the review fix that an unfixed in-scope sibling blocks "done".
+
 ## 2026-09-16 refactor scenario (written BEFORE skill changes)
 
 **Status:** [EXIT 2 — specified; independent application not yet recorded for this revision].

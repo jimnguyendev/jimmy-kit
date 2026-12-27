@@ -42,8 +42,8 @@ user-facing failures. Group related components into their user flow.
 
 ### Scan check
 
-For a screen that shows data, also run the scan check in the [heuristic checklist](heuristic-checklist.md): what the reader must spot first, emphasis, measured contrast, confusable labels.
-→ Text below 4.5:1, or the row that needs action looking like every other row = FAIL
+Also run the scan check in the [heuristic checklist](heuristic-checklist.md): what the reader must spot first, emphasis, measured contrast, confusable labels.
+→ Normal text below 4.5:1, large text (24px, or 18.66px bold) below 3:1, or the row that needs action looking like every other row = FAIL
 
 ## Mode: ARCHITECT (full) — All Ten Heuristics
 

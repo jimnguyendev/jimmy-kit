@@ -74,8 +74,9 @@ authorization for that action; existing explicit authorization remains valid.
 - A web screen or component change carries the evidence `routing`'s Frontend UI rule
   asks for (`emil:break-ui`, `emil:fix-layout-shift` and scan check findings); without it the UI claim is exit 2.
   Lint scores and screenshots nobody read are not evidence that the screen is usable.
-- A fix for a reported defect lists where else the same cause was looked for, what was fixed
-  and what was only reported. "None found" names the search that was run.
+- A fix for a reported defect names the search run for the same cause elsewhere, fixes every
+  sibling inside the accepted scope and lists the ones outside it. An unfixed in-scope sibling
+  means the work is not done.
 - Independent review is appropriate for consequential or hard-to-verify work.
   Distinguish an independent review from the author's own self-check.
 
