@@ -15,7 +15,7 @@
 //   panels and dialogs are measured too. A click that leaves the DOM unchanged is a finding; use
 //   {"click": "Start step", "expect": "Step settings"} to require a text that must appear. Opt-outs: data-allow-scroll (may scroll sideways), data-allow-overlap,
 //   data-allow-raw (shows template syntax on purpose, e.g. an example chip); <code> and <pre> are skipped.
-// exit: 0 no findings, 1 findings, 2 usage or connection error. Needs Node 22+ (global WebSocket).
+// exit: 0 no findings, 1 findings, 2 usage or connection error, or no routes to measure. Needs Node 22+ (global WebSocket).
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -30,6 +30,10 @@ if (!args.cdp || !args.base || !args.routes) {
 const width = Number(args.width ?? 1440);
 const height = Number(args.height ?? 900);
 const routes = JSON.parse(readFileSync(args.routes, 'utf8'));
+if (!Array.isArray(routes) || routes.length === 0) {
+  console.error(`nothing to measure: ${args.routes} lists no routes`);
+  process.exit(2);
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let targets;

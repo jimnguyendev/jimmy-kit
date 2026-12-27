@@ -101,3 +101,9 @@ wrong panel      not-opened: Start — "Other" did not appear after the click
 ```
 
 Limit: a page that changes by itself (a ticking clock) hides a dead click; use `expect` there.
+
+### Run 2026-12-27 — an empty route list
+
+```
+routes.json = []   before: no output, exit=0   after: "nothing to measure", exit=2
+```

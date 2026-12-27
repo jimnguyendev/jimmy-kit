@@ -1,4 +1,4 @@
-# Operating Workflow — how the 70 skills fit together
+# Operating Workflow — how the 61 skills fit together
 
 Three layers. The spine is Sage's intent spectrum (UNDERSTAND → ENVISION → DELIVER → REFLECT); this kit extends it with an intake thinking layer and a red-team gate.
 
@@ -53,6 +53,11 @@ Run `product-council` as part of the full Tier 3 flow. By default, Tier 1 and al
 13. **"Tests are green but QA on the real database / UI keeps failing"** → reality-gate audit (`scripts/audit.sh --probe`; map bugs to the ten mechanisms; find the un-gated rule) → reality AC in every seam packet (`templates/acceptance-criteria.md`; engine parity AC-006 when a container is the evidence, cost budget AC-007 on any cost-bearing seam, harness isolation AC-008 when the task runner loads an env file) → tracked replay suite → verify-app for behavior proven by driving the running app (feature map + evidence directory) → quality-gates (pasted `--- PASS`, never exit code).
 14. **Backlog ordered by loudest voice / "delete the unused feature"** → product-vision (vision sentence, questions-behind-requests, ripple check) → opportunity-map.
 15. **New product or platform proposed** → product-strategy (classify, weapon, resource law, gates, mission) → change-tiers → architect.
+16. **"Something is broken"** → diagnose (feedback loop first, then ranked hypotheses, then the fix and a search for siblings) → tdd for the regression test → quality-gates. An accepted fix with a known cause starts at tdd.
+17. **Accepted behavior needs code** → tdd (one slice at a time) → reality-gate when the slice touches storage, config or a response shape → verify-app → quality-gates. Several agents: orchestrate around the same steps.
+18. **A web screen is built, changed or corrected** → `routing` Frontend UI rule (`DESIGN.md`, `emil:*` skills, scan check) → verify-app walk and layout sweep → quality-gates. Why it feels awkward: product-taste.
+19. **"The API is slow"** → diagnose when it got slower; engineering-perf-optimization-process when there is a target to reach (target, hot path, profile, then the simplest sufficient change) → quality-gates.
+20. **The owner has to decide, or comes back after a long run** → ketchup (catch-up, then one decision brief per open decision).
 
 ## Five laws that apply to every problem
 1. Ground decisions in evidence; label assumptions and limit conclusions when evidence is missing. 2. Exit 2 (unverifiable) is never a pass. 3. Ceremony scales with risk, not size. 4. A rule that matters needs a mechanism, not a reminder. 5. Decision-relevant factual claims carry a source/date or an explicit uncertainty label; never invent measurements.
