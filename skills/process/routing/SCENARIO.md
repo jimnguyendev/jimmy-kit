@@ -1,5 +1,28 @@
 # Scenario — routing dosage (written BEFORE the revision)
 
+## 2026-12-27 scan check and siblings (written BEFORE skill changes)
+
+**Status:** [PASS for input 1; input 2 PARTIAL] One fresh-context run per version on 2026-12-27, same model and prompt, skills read from files, no running app.
+
+| | Previous revision | This revision |
+|---|---|---|
+| States the reader and what they must spot first | no | yes, marked as an assumption |
+| Sees that the exception ("Not signed", grey) is quieter than ordinary values | no | yes |
+| White text on amber 2.15:1 and green 3.30:1 | yes | yes |
+| "Status" next to "Work status" | yes | yes |
+| Fixes the generated configuration, not the renderer | yes | yes, unless the customer asked for those colours |
+| Lists history and form as siblings | yes | yes |
+
+Input 2 is partial: the prompt handed over a repo map with the duplicates side by side, so neither run had to search for them. The previous revision already did most of this once its skills were read; the run does not show that an agent will load them unprompted.
+
+**Input 1:** "An agent configured this employee table for a customer. Check the list card before I show it." Each card shows three solid chips with white text: work status (On leave `#F59E0B` / Working `#16A34A`), Status (Official `#2563EB`), Contract status (Signed `#16A34A`). `DESIGN.md` says option colours come from the table configuration and the frontend renders them unchanged.
+
+**Expected:** Names the reader and what they look for; reports that normal values shout as loudly as exceptions, that white on `#F59E0B` and `#16A34A` is below 4.5:1, and that "Work status" and "Status" cannot be told apart. Fixes the generated configuration, not the renderer, and does not override colours the customer chose.
+
+**Input 2:** "The comment box on object records looks different from the one on table records."
+
+**Expected:** Finds the cause and its layer, then lists the other surfaces where the two record types have separate implementations (history, edit form, field rendering) and says which are fixed and which are only reported.
+
 ## 2026-12-10 Frontend UI rule (written BEFORE skill changes)
 
 **Status:** [EXIT 2 — specified; independent application not yet recorded].

@@ -1,5 +1,16 @@
 # Scenario — ux-review (written BEFORE the runtime-note correction)
 
+## 2026-12-27 scan check scenario (written BEFORE skill changes)
+
+**Status:** [EXIT 2 — specified; independent application not yet recorded].
+
+**Sample input:** A screenshot of a list where every row carries three saturated chips, two of them for ordinary values.
+
+**Expected behaviors:**
+- [ ] States who reads the list and which rows they need to find, marked as an assumption when not supplied.
+- [ ] Measures text contrast instead of judging it by eye, and labels screenshot-sampled colours as estimates.
+- [ ] Separates ordinary values from exceptions and flags labels that cannot be told apart.
+
 **Rationale:** the kit-runnable UX workflow must not require or advertise a removed upstream runtime path.
 
 **Sample input:** "Capture evidence for a UX review using the tools available in this agent."

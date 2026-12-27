@@ -40,6 +40,11 @@ user-facing failures. Group related components into their user flow.
 - No HTTP status codes, field names, or stack traces in user-facing messages?
 → Technical error message shown to user = FAIL
 
+### Scan check
+
+For a screen that shows data, also run the scan check in the [heuristic checklist](heuristic-checklist.md): what the reader must spot first, emphasis, measured contrast, confusable labels.
+→ Text below 4.5:1, or the row that needs action looking like every other row = FAIL
+
 ## Mode: ARCHITECT (full) — All Ten Heuristics
 
 Evaluate against all 10 Nielsen heuristics plus Norman's design principles.

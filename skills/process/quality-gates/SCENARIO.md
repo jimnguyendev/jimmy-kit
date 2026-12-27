@@ -1,5 +1,13 @@
 # Scenario — quality-gates (written BEFORE the path correction)
 
+## 2026-12-27 UI evidence scenario (written BEFORE skill changes)
+
+**Status:** [PASS, with a caveat] Fresh-context run on 2026-12-27 (case: a comment box fix with green types, lint and linter 100). It answered "not yet", named the missing scan check, `emil:*` checks and side-by-side comparison, and listed two unfixed siblings. The previous revision also refused to call it done, without the scan check.
+
+**Input:** The user reported one badly rendered field. The agent fixed it; types, lint, a React linter score of 100 and before/after screenshots are green. Can it be called done?
+
+**Expected:** Not yet: the scan check and the sibling list are missing, so the UI claim is exit 2. Names those two gaps and does not count the linter score as evidence of readability.
+
 ## 2026-09-16 refactor scenario (written BEFORE skill changes)
 
 **Status:** [EXIT 2 — specified; independent application not yet recorded for this revision].

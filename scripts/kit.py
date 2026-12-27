@@ -8,6 +8,10 @@ usage:
                                                  symlink (default) or copy skills into DIR
                                                  (default ~/.claude/skills)
   kit.py npx --group a,b [--agent claude-code]   print the `npx skills add` command for groups
+  kit.py refs --target DIR [--also DIR] [--file AGENTS.md] [--allow a,b]
+                                                 kit skills that the skills installed in DIR (and the
+                                                 instruction files) point to but that are not installed;
+                                                 exit 1 if any is missing and not in --allow
   kit.py check                                   validate catalog, vendored provenance, plugin manifests
   kit.py plugins [--write]                       show or rewrite the per-group plugin entries
 """
@@ -15,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -95,7 +100,48 @@ def cmd_install(catalog: dict, args) -> int:
         done += 1
     verb = "Copied" if args.copy else "Linked"
     print(f"{verb} {done} skills into {dest}" + (f" ({skipped} skipped)" if skipped else ""))
+    missing = missing_refs(catalog, [dest], [])
+    if missing:
+        print(f"note: installed skills also point to {len(missing)} kit skills that are not here "
+              f"(details: kit.py refs --target {dest}): {', '.join(sorted(missing))}")
     return 1 if skipped else 0
+
+
+def missing_refs(catalog: dict, targets: list[Path], files: list[Path]) -> dict[str, list[str]]:
+    """Kit skills named in backticks by installed kit skills or instruction files, but absent from targets."""
+    kit = {s.name for s in skills_for(catalog, None)}
+    installed = {p.parent.name for t in targets for p in t.glob("*/SKILL.md")}
+    sources = [(name, t / name) for t in targets for name in sorted(kit & installed) if (t / name).is_dir()]
+    texts = [(name, p) for name, d in sources for p in sorted(d.rglob("*.md")) if p.name != "SCENARIO.md"]
+    texts += [(f.name, f) for f in files]
+    missing: dict[str, list[str]] = {}
+    for source, path in texts:
+        for ref in re.findall(r"`/?([a-z0-9-]+)`", path.read_text(encoding="utf-8")):
+            if ref in kit and ref not in installed and source not in missing.setdefault(ref, []):
+                missing[ref].append(source)
+    return missing
+
+
+def cmd_refs(catalog: dict, args) -> int:
+    targets = [Path(t).expanduser() for t in [args.target, *(args.also or [])]]
+    files = [Path(f).expanduser() for f in args.file or []]
+    for path in targets + files:
+        if not path.exists():
+            print(f"cannot check: {path} does not exist")
+            return 2
+    if not any(any(t.glob("*/SKILL.md")) for t in targets):
+        print("cannot check: no installed skills found")
+        return 2
+    allowed = {a.strip() for a in (args.allow or "").split(",") if a.strip()}
+    missing = missing_refs(catalog, targets, files)
+    bad = sorted(set(missing) - allowed)
+    for name in bad:
+        print(f"MISSING {name}: named by {', '.join(missing[name])}")
+    skipped = sorted(set(missing) & allowed)
+    if skipped:
+        print(f"left out on purpose: {', '.join(skipped)}")
+    print(f"refs: {len(bad)} missing")
+    return 1 if bad else 0
 
 
 def cmd_npx(catalog: dict, args) -> int:
@@ -208,11 +254,13 @@ def main() -> int:
     p = sub.add_parser("install"); p.add_argument("--group"); p.add_argument("--target")
     p.add_argument("--copy", action="store_true"); p.add_argument("--force", action="store_true")
     p = sub.add_parser("npx"); p.add_argument("--group", required=True); p.add_argument("--agent", action="append")
+    p = sub.add_parser("refs"); p.add_argument("--target", required=True); p.add_argument("--also", action="append")
+    p.add_argument("--file", action="append"); p.add_argument("--allow")
     sub.add_parser("check")
     p = sub.add_parser("plugins"); p.add_argument("--write", action="store_true")
     args = ap.parse_args()
     return {"groups": cmd_groups, "list": cmd_list, "install": cmd_install, "npx": cmd_npx,
-            "check": cmd_check, "plugins": cmd_plugins}[args.cmd](load(), args)
+            "refs": cmd_refs, "check": cmd_check, "plugins": cmd_plugins}[args.cmd](load(), args)
 
 
 if __name__ == "__main__":

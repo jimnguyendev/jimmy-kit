@@ -21,7 +21,9 @@ Dose the workflow before following the map:
 | architect / redesign / migrate / rewrite / "which technology" | `architect` → `decision-log` |
 | understand / research / interview / user needs / jobs | `jtbd` (+ `ux-discovery`) |
 | design / wireframe / brief / PRD / prototype / mockup | `ux-brief` / `prd` / `prototype` |
-| build / change a web screen or component · the user corrects a screen | `routing` → Frontend UI rule (`emil:*` skills from github.com/emilkowalski/skills) |
+| build / change a web screen or component · the user corrects a screen | `routing` → Frontend UI rule (`emil:*` skills from github.com/emilkowalski/skills, then the scan check) |
+| create / configure tables, forms, option colours or field names that people will read | `routing` → scan check on the rendered result |
+| why does this feel awkward / which design is better / raise the quality bar | `product-taste` |
 | review / audit / evaluate an existing UI for usability | `ux-review` — conversion, pricing or landing page → `ux-cro-audit` |
 | review / audit a document, plan, code, or non-UI artifact | `independent-review` |
 | OKR / quarterly goals / key results | `okr-outcome-architect` |

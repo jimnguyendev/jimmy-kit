@@ -72,7 +72,10 @@ authorization for that action; existing explicit authorization remains valid.
   available: evidence must come from a real schema/runtime/request or contract
   comparison. Exit 0 without executed checks is insufficient.
 - A web screen or component change carries the evidence `routing`'s Frontend UI rule
-  asks for (`emil:break-ui`, `emil:fix-layout-shift` findings); without it the UI claim is exit 2.
+  asks for (`emil:break-ui`, `emil:fix-layout-shift` and scan check findings); without it the UI claim is exit 2.
+  Lint scores and screenshots nobody read are not evidence that the screen is usable.
+- A fix for a reported defect lists where else the same cause was looked for, what was fixed
+  and what was only reported. "None found" names the search that was run.
 - Independent review is appropriate for consequential or hard-to-verify work.
   Distinguish an independent review from the author's own self-check.
 

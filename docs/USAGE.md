@@ -54,6 +54,14 @@ Only need a subset? Copy the folders you want: `cp -r vendor/jimmy-kit/skills/pr
 
 `scripts/list-skills.sh` prints every skill with its one-line description.
 
+### Installed only part of the kit? Check the hand-offs
+Skills point to each other. With a subset, `routing` can send the agent to a skill that is not there. List those:
+```bash
+python3 scripts/kit.py refs --target <repo>/.claude/skills --file <repo>/AGENTS.md
+python3 scripts/kit.py refs --target <repo>/.claude/skills --allow constitution,architect   # left out on purpose
+```
+Exit 0: nothing missing. Exit 1: missing skills, each with the skills that name it. Exit 2: nothing to check. Run it at the end of a repo's own sync script. Skills outside the kit (`emil:*`) are not checked.
+
 ## 2. Where the kit writes
 Everything a skill produces goes under **`.jimmy/`** in the repo you are working in — never into your `docs/`:
 
