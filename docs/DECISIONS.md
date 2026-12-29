@@ -1,7 +1,7 @@
 # Decision log — Jimmy Kit
 > Newest first. Each entry: decision · why · rejected alternatives with losing reasons.
 
-## 2026-12-29 · K40 — Project delivery coordination belongs in core (62 skills)
+## 2026-12-29 · K40 — Project delivery coordination belongs in core (62 skills); release 0.13.0
 **Decision** Add `project-management` under `skills/process` with a working doc and optional team routines. Route active delivery questions there. Keep the skill usable on its own.
 **Why** A project lead needs to see which handoff determines the finish, test uncertainties and warn affected teams while they can still act.
 **Rejected** Expanding `orchestrate` would couple team planning to coding agents and release tooling. A mandatory weekly process would burden a request for a single update.
