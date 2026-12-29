@@ -1,6 +1,11 @@
 # Decision log — Jimmy Kit
 > Newest first. Each entry: decision · why · rejected alternatives with losing reasons.
 
+## 2026-12-29 · K39 — Project delivery coordination belongs in core (62 skills)
+**Decision** Add `project-management` under `skills/process` with a working doc and optional team routines. Route active delivery questions there. Keep the skill usable on its own.
+**Why** A project lead needs to see which handoff determines the finish, test uncertainties and warn affected teams while they can still act.
+**Rejected** Expanding `orchestrate` would couple team planning to coding agents and release tooling. A mandatory weekly process would burden a request for a single update.
+
 ## 2026-12-27 · K38 — routes for the everyday engineering requests; an empty layout sweep is exit 2; release 0.11.0
 **Decision:** `docs/OPERATING-WORKFLOW.md` gains five chains (bug, accepted behavior, web screen, slowness, owner decision). The eager dispatcher gains a row for slowness. `layout_sweep.mjs` exits 2 when the route file lists no routes. The release is 0.11.0 because K36 and K37 remove groups and skill names.
 **Why:** a review of the 27/12 merges found that the 15 chains covered product, UX and analytics requests but not a bug, a feature or a screen; removing the `database` group took away the only dispatcher row that mentioned a slow query; and a sweep over `[]` printed nothing and exited 0, against the kit's own rule that unverifiable is never a pass.

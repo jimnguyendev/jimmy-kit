@@ -1,6 +1,6 @@
 # Jimmy Kit — Product & Engineering Skills
 
-A curated, self-contained skill kit for AI agents (Claude Code / Codex / Gemini): product discovery, spec discipline, quality gates, analytics, UX, and engineering workflows. 61 skills across 6 installable groups, organized around one operating loop:
+A curated, self-contained skill kit for AI agents (Claude Code / Codex / Gemini): product discovery, spec discipline, quality gates, analytics, UX, and engineering workflows. 62 skills across 6 installable groups, organized around one operating loop:
 
 **UNDERSTAND → ENVISION → DELIVER → REFLECT**, as a maximal map rather than a mandatory pipeline. Ceremony scales with risk: Tier 1 may use no skill, Tier 2 normally uses one or two, and Tier 3 uses the full 7-question intake plus `product-council`. By default, Tier 1 and already-approved Tier 2 bypass council. Explicit red-team/pitch requests and consequential product/platform decisions are exceptions: they invoke council directly but do not expand the rest of the workflow unless the work is Tier 3. See `docs/OPERATING-WORKFLOW.md`.
 
@@ -28,7 +28,7 @@ Install everything, or only the groups you need. Groups are defined once in `gro
 
 | Group | Skills | What it covers |
 |---|---|---|
-| `core` | 19 | routing, change tiers, quality gates, decisions, review, retrospective, grilling, handoff, ketchup, orchestrate, write-a-skill |
+| `core` | 20 | routing, change tiers, project management, quality gates, decisions, review, retrospective, grilling, handoff, ketchup, orchestrate, write-a-skill |
 | `engineer` | 16 | tdd, verify-app, design thinking, domain modeling, codebase design, diagnose, triage, REST API design, perf process, reality-gate, backend-core, kafka-patterns, no-comments |
 | `product` | 12 | Product taste, JTBD, PRD, OKRs, product council, growth loops, paywall, GTM, vision, strategy |
 | `ux` | 8 | UX brief → review, CRO audit |
@@ -57,14 +57,14 @@ that you install once into `~/.claude/hooks/`.
 
 Full guide (Claude Code / Codex / Cursor, global vs per-repo, where outputs go, how to start a session, how to make agents prove changes on the running app with `verify-app`): **`docs/USAGE.md`**.
 
-Run `scripts/link-skills.sh` to symlink all 61 skills into `~/.claude/skills` (or pass a target dir and `--group`), or copy individual folders into your project's `.claude/skills/` / `.agents/skills/`. `scripts/list-skills.sh` lists everything. Skills write their outputs to `.jimmy/` in the repo they are installed in (`work/<feature>/`, `docs/`, `decisions.md`, `adr/NNNN-slug.md`, `constitution.md`) — add it to `.gitignore` if you don't want it tracked. Shared vocabulary: `CONTEXT.md`. Each skill is self-contained; cross-references degrade gracefully (see Source convention inside each skill).
+Run `scripts/link-skills.sh` to symlink all 62 skills into `~/.claude/skills` (or pass a target dir and `--group`), or copy individual folders into your project's `.claude/skills/` / `.agents/skills/`. `scripts/list-skills.sh` lists everything. Skills write their outputs to `.jimmy/` in the repo they are installed in (`work/<feature>/`, `docs/`, `decisions.md`, `adr/NNNN-slug.md`, `constitution.md`) — add it to `.gitignore` if you don't want it tracked. Shared vocabulary: `CONTEXT.md`. Each skill is self-contained; cross-references degrade gracefully (see Source convention inside each skill).
 
 ## Categories
 | Folder | What's inside |
 |---|---|
 | `skills/product/` | product-taste · jtbd · opportunity-map · prd · problem-solving · okr-outcome-architect · product-council · growth-loops · subscription-paywall · go-to-market · product-vision · product-strategy |
 | `skills/ux/` | ux-brief · ux-design · ux-discovery · ux-plan-tasks · ux-review · ux-specify · ux-writing · ux-cro-audit |
-| `skills/process/` | analyst · architect · constitution · decision-log · quality-gates · change-tiers · independent-review · retrospective · routing |
+| `skills/process/` | analyst · architect · constitution · decision-log · quality-gates · change-tiers · independent-review · project-management · retrospective · routing |
 | `skills/analytics/` | tracking-architect · growth-markov-duolingo · engagement-matrix-analytics · advanced-rfm-segmentation |
 | `skills/engineering/` | tdd · domain-modeling · codebase-design · improve-codebase-architecture · zero-tech-debt · diagnose · prototype · triage · engineering-design-thinking · engineering-perf-optimization-process · engineering-rest-api-design · reality-gate · verify-app · backend-core · kafka-patterns · no-comments |
 | `skills/productivity/` | zoom-out · handoff · ketchup · write-a-skill · grilling · grill-with-docs · grill-me · orchestrate · session-audit · log-papercut |
@@ -73,6 +73,7 @@ Run `scripts/link-skills.sh` to symlink all 61 skills into `~/.claude/skills` (o
 ## Credits & provenance (keep when redistributing)
 - **Sage** — github.com/xoai/sage: the process backbone (gates, tiers, constitution, review, analyst, architect — bodies kept close to upstream; Sage-runtime commands and `.sage/` paths replaced with kit-runnable equivalents — see docs/DECISIONS.md K5). Renamed here: sage-gates→quality-gates, sage-tiers→change-tiers, sage-decisions→decision-log, sage-review→independent-review, sage-reflect→retrospective, sage-analyst→analyst, sage-architect→architect, sage-constitution→constitution, sage-routing→routing.
 - **sage-product pack** — github.com/xoai/sage-product: jtbd, prd, opportunity-map, problem-solving, ux-brief/design/discovery/plan-tasks/review/specify/writing (close to upstream; same K5 substitutions).
+- **Ben Kuhn** — [How I’ve run major projects](https://www.benkuhn.net/pjm/) (March 2025), including the project DRI appendix, inspired the delivery workflow and team routines in [project-management](skills/process/project-management/SKILL.md). The kit supplies its own templates and examples.
 - **Matt Pocock skills** — github.com/yykui/mattpocockSkills: zoom-out, handoff, write-a-skill, grill-me, grilling, grill-with-docs, diagnose, prototype, triage, orchestrate.
 - Internal lecture series (growth loops, subscription strategy, GTM, product vision, product strategy, retention analytics, RFM) — distilled into growth-loops, subscription-paywall, go-to-market, product-vision, product-strategy and the analytics skills; lecture notes themselves are not bundled.
 - **pstack** — [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT): ideas adapted, in the kit's own words, into `verify-app` (verification skill + feature map + maintenance pass), `write-a-skill`'s blind evaluation reference, `retrospective`'s mechanism ladder, the iteration loop in `engineering-perf-optimization-process`, and `ketchup` (the catch-up and its action-item summary, from pstack's `ketchup` and `bro`, extended into the decision brief that `orchestrate` and `handoff` use).
