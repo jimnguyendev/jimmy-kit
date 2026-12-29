@@ -1,6 +1,11 @@
 # Decision log — Jimmy Kit
 > Newest first. Each entry: decision · why · rejected alternatives with losing reasons.
 
+## 2026-12-29 · K39 — the agent records the calls it makes while implementing; release 0.12.0
+**Decision:** `decision-log` gains section 4: a taste or design call that was not in the request goes to `.jimmy/work/<feature>/decisions.md` when it is made, with the options considered, is committed with the code and is listed in the final report. The eager dispatcher carries the rule as a standing rule, `orchestrate` asks executors to report such calls, and `docs/USAGE.md` shows how to track these files while ignoring the rest of `work/`.
+**Why:** a user meets these choices later in the product with no record that one was made. A project that had the rule in its instructions file produced seven such files in a day, and the user could overrule a choice from the list. In a blind run the previous kit left no record in the repo (`decision-log/SCENARIO.md`).
+**Rejected:** the skill alone (it is read only when it is loaded, and this applies to every implementation task); a new path such as `.jimmy/decisions/` (a third place next to `decisions.md` and the feature file that already exists); recording them as ADRs (an ADR per default value buries the architecture decisions); asking the user about each one (they are reversible, and the list lets the user overrule them afterwards).
+
 ## 2026-12-27 · K38 — routes for the everyday engineering requests; an empty layout sweep is exit 2; release 0.11.0
 **Decision:** `docs/OPERATING-WORKFLOW.md` gains five chains (bug, accepted behavior, web screen, slowness, owner decision). The eager dispatcher gains a row for slowness. `layout_sweep.mjs` exits 2 when the route file lists no routes. The release is 0.11.0 because K36 and K37 remove groups and skill names.
 **Why:** a review of the 27/12 merges found that the 15 chains covered product, UX and analytics requests but not a bug, a feature or a screen; removing the `database` group took away the only dispatcher row that mentioned a slow query; and a sweep over `[]` printed nothing and exited 0, against the kit's own rule that unverifiable is never a pass.

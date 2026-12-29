@@ -73,7 +73,11 @@ Everything a skill produces goes under **`.jimmy/`** in the repo you are working
 | `.jimmy/adr/NNNN-slug.md` | numbered engineering ADRs (`domain-modeling`) |
 | `.jimmy/constitution.md` | project principles (`constitution`) |
 
-Add `.jimmy/` to `.gitignore` if you don't want it tracked; most teams track `decisions.md`, `adr/` and `constitution.md` and ignore `work/`.
+Add `.jimmy/` to `.gitignore` if you don't want it tracked; most teams track `decisions.md`, `adr/` and `constitution.md` and ignore the rest of `work/`. Keep each feature's decisions tracked:
+```gitignore
+.jimmy/work/*/*
+!.jimmy/work/*/decisions.md
+```
 
 ## 3. Make routing always-on (recommended)
 Installing skills gives the agent 61 tools it *can* pick up; it does not force routing through them. To get always-on problem-state and dosage routing, append the eager dispatcher block to your repo's instructions file once:
