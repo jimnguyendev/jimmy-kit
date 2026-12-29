@@ -26,6 +26,8 @@ Shared vocabulary for every skill in this kit. Skills (e.g. `zoom-out`) referenc
 
 **ADR / Decision entry**: what was decided · why (reasoning) · losing alternatives with their losing reasons. Newest first. Owned by `decision-log`. _Avoid:_ meeting notes.
 
+**Implementation decision**: a taste or design call the agent made while implementing that was not in the request, with the options considered; one bullet in the feature's `decisions.md`. Owned by `decision-log`. _Avoid:_ calling it an ADR.
+
 **Gate**: a checkpoint that blocks progress until evidence exists — never a reminder. A checklist line without a required-evidence column is a "confidence tick", not a gate.
 
 **Problem Frame**: the decision artifact that names owner and stakeholders, evidence-backed actual state, expected state, the gap and why it matters, abstraction level, constraints, assumptions, cause hypotheses, success evidence, and out-of-scope boundaries. It must be solution-free. Owned by `engineering-design-thinking`.

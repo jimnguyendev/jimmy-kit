@@ -27,7 +27,7 @@ Before dispatching, spend up to 10 minutes trying the outside dependency for rea
 2. Context: the files and facts the root already read, and the existing code to copy.
 3. Contract: only when two executors run in parallel. Routes, fields and codes, fixed by the root.
 4. Owned paths and checks: what it may edit; the narrow test commands for the touched packages.
-5. Report: commit (never push), files with one line each, checks with exit codes, anything unsure.
+5. Report: commit (never push), files with one line each, checks with exit codes, decisions the brief did not spell out with the options considered (`decision-log` section 4), anything unsure.
 6. Frontend UI (when a screen changes): the lines of `routing`'s Frontend UI rule: the project's `DESIGN.md` and `emil:emil-design-eng` before building, `emil:break-ui` and `emil:fix-layout-shift` findings in the report.
 
 Executors stage and commit. They never push, tag, land, or write to shared databases. If the code contradicts the brief, they stop and report.
@@ -46,7 +46,7 @@ Git history and the PR/MR are the record. If the repo keeps a sprint log, add on
 
 ## Report
 
-Lead with what works now and what does not, then the user's next action. Name every check that ran and every one that did not.
+Lead with what works now and what does not, then the user's next action. Pass on the decisions the executors reported, together with your own. Name every check that ran and every one that did not.
 
 ## Scripts
 
