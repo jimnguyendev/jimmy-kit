@@ -16,6 +16,7 @@ Dose the workflow before following the map:
 | Request mentions | Go to |
 |---|---|
 | proposed solution is named but stakeholder / actual state / expected state / evidence is unclear | `engineering-design-thinking` → Problem Frame |
+| coordinate project delivery / recover a slipping milestone / weekly project update | `project-management` for team delivery, `orchestrate` for coding agents, `retrospective` for lessons after close |
 | build / implement / create / add / ship / feature | `change-tiers` → (spec? if none: `prd`) → engineering skills → `quality-gates` |
 | fix / bug / error / crash / failing / debug | `diagnose` |
 | slow / latency / throughput / load target | slower than before → `diagnose`; a target to reach → `engineering-perf-optimization-process` |

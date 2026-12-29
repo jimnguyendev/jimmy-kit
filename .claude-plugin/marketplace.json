@@ -1,6 +1,6 @@
 {
   "name": "jimmy-kit",
-  "description": "Jimmy Kit — 61 skills for AI agents, installable whole or by group.",
+  "description": "Jimmy Kit — 62 skills for AI agents, installable whole or by group.",
   "owner": {
     "name": "jimnguyendev",
     "url": "https://github.com/jimnguyendev/jimmy-kit"
@@ -9,8 +9,8 @@
     {
       "name": "jimmy-kit",
       "source": "./",
-      "description": "All 61 skills (every group).",
-      "version": "0.12.0"
+      "description": "All 62 skills (every group).",
+      "version": "0.13.0"
     },
     {
       "name": "core",
@@ -20,7 +20,7 @@
         "./process/",
         "./productivity/"
       ],
-      "description": "Routing, change tiers, quality gates, decisions, independent review, retrospectives, plus session tools (grilling, handoff, ketchup, log-papercut, orchestrate, session-audit, write-a-skill, zoom-out). (19 skills)"
+      "description": "Routing, change tiers, project management, quality gates, decisions, independent review, retrospectives, plus session tools (grilling, handoff, ketchup, log-papercut, orchestrate, session-audit, write-a-skill, zoom-out). (20 skills)"
     },
     {
       "name": "engineer",

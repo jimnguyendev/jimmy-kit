@@ -1,5 +1,11 @@
 # Scenario — routing dosage (written BEFORE the revision)
 
+## 2026-12-29 project coordination (written before routing changes)
+
+**Status:** PASS for A and C on 2026-12-29. The coding-agent boundary was not exercised.
+
+Fresh agents read `routing` for the recovery and completed-pilot prompts. [Recorded prompts, outputs and limitations](../project-management/SCENARIO.md). Live delivery risk belongs to `project-management`. After the pilot ends, capturing lessons belongs to `retrospective`. A request to coordinate coding agents still belongs to `orchestrate`.
+
 ## 2026-12-27 scan check and siblings (written BEFORE skill changes)
 
 **Status:** [PASS for input 1; input 2 PARTIAL] One fresh-context run per version on 2026-12-27, same model and prompt, skills read from files, no running app.

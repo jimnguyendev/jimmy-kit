@@ -1,6 +1,11 @@
 # Decision log — Jimmy Kit
 > Newest first. Each entry: decision · why · rejected alternatives with losing reasons.
 
+## 2026-12-29 · K40 — Project delivery coordination belongs in core (62 skills); release 0.13.0
+**Decision** Add `project-management` under `skills/process` with a working doc and optional team routines. Route active delivery questions there. Keep the skill usable on its own.
+**Why** A project lead needs to see which handoff determines the finish, test uncertainties and warn affected teams while they can still act.
+**Rejected** Expanding `orchestrate` would couple team planning to coding agents and release tooling. A mandatory weekly process would burden a request for a single update.
+
 ## 2026-12-29 · K39 — the agent records the calls it makes while implementing; release 0.12.0
 **Decision:** `decision-log` gains section 4: a taste or design call that was not in the request goes to `.jimmy/work/<feature>/decisions.md` when it is made, with the options considered, is committed with the code and is listed in the final report. The eager dispatcher carries the rule as a standing rule, `orchestrate` asks executors to report such calls, and `docs/USAGE.md` shows how to track these files while ignoring the rest of `work/`.
 **Why:** a user meets these choices later in the product with no record that one was made. A project that had the rule in its instructions file produced seven such files in a day, and the user could overrule a choice from the list. In a blind run the previous kit left no record in the repo (`decision-log/SCENARIO.md`).

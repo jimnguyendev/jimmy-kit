@@ -36,6 +36,7 @@ not need a classifier subagent. Topic words alone do not determine the workflow.
 | Customer jobs or evidence are unknown | `jtbd` or `ux-discovery` |
 | Accepted needs need requirements | `prd`; `ux-specify` for user-facing gaps |
 | A technical choice is unresolved | `architect` or `engineering-design-thinking` |
+| A project needs delivery coordination, a recovery plan or a weekly stakeholder update | `project-management` for team delivery, `orchestrate` for coding agents, `retrospective` for lessons after close |
 | Accepted behavior needs implementation | The project's own test-first workflow, else `tdd` |
 | A bug needs diagnosis | `diagnose` |
 | A document or code needs review | `independent-review` |

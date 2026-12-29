@@ -24,6 +24,10 @@ Shared vocabulary for every skill in this kit. Skills (e.g. `zoom-out`) referenc
 
 **Tier**: ceremony level of a change — Tier 1 just do it · Tier 2 announce and proceed · Tier 3 present options and let someone choose. Ceremony scales with risk, not size. Owned by `change-tiers`.
 
+**Project DRI** (directly responsible individual) coordinates delivery of an outcome and escalates decisions outside their authority. Each subproject can have its own DRI. See `project-management`.
+
+**Critical path** is the sequence of dependent work that determines the earliest possible finish, including handoffs and verification. See `project-management`.
+
 **ADR / Decision entry**: what was decided · why (reasoning) · losing alternatives with their losing reasons. Newest first. Owned by `decision-log`. _Avoid:_ meeting notes.
 
 **Implementation decision**: a taste or design call the agent made while implementing that was not in the request, with the options considered; one bullet in the feature's `decisions.md`. Owned by `decision-log`. _Avoid:_ calling it an ADR.
